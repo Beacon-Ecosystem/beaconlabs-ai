@@ -94,6 +94,24 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* No AI slop badge and disclosure (approved by Bob Burr, Dec 10, 2026) */}
+        <a
+          href="https://beaconmomentum.com/about#how-i-use-ai"
+          aria-label="No AI slop. Written or approved by Bob Burr, every word. Read how I use AI."
+          className="mb-8 flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left group"
+        >
+          <img
+            src="/no-ai-slop-badge.svg"
+            alt={'No AI slop: red prohibition circle over the words "AI slop". Our content is written or approved by Bob Burr.'}
+            width={60}
+            height={60}
+            className="h-[60px] w-[60px] shrink-0"
+          />
+          <span className="max-w-2xl text-sm leading-6 text-[oklch(0.72_0.02_240)] group-hover:text-[oklch(0.85_0.005_80)] transition-colors">
+            Written or approved by Bob Burr, every word. AI tools help with research and production, and where you see Bob on video, it&rsquo;s his own digital avatar speaking words he approved.
+          </span>
+        </a>
+
         {/* Bottom bar */}
         <div className="border-t border-[oklch(0.45_0.09_185/0.1)] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
