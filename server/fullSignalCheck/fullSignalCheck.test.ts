@@ -7,11 +7,11 @@ import express from "express";
 import Stripe from "stripe";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { addressesArePublic, assessPublicUrl, fetchPublic, isPrivateAddress, type Fetched } from "../signalCheckReply";
-import { auditSite, crawlerAccess, discoverKeyPages } from "./audit";
+import { auditSite, clipComplete, collectCtaLabels, crawlerAccess, decodeHtmlEntities, discoverKeyPages } from "./audit";
 import { resetEnvFileCache } from "./config";
 import { deliverEmail } from "./email";
 import { fulfillPaidOrder } from "./fulfill";
-import { buildDeterministicReport } from "./report";
+import { buildDeterministicReport, wrapWords } from "./report";
 import { renderPlainPdf, renderReportHtml, renderReportPdf } from "./render";
 import { mountFullSignalRoutes, mountFullSignalWebhook, resetFullSignalLimits } from "./routes";
 import { applySynthesis } from "./synthesize";
@@ -161,6 +161,20 @@ describe("Full Signal Check audit and report", () => {
     const html = renderReportHtml({ ...report, businessName: `<script>alert(1)</script>` });
     expect(html).not.toContain("<script>alert");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).toContain("<svg");
+    expect(html).toContain("Executive verdict");
+    expect(html).toContain("AI crawler access");
+    expect(html).toContain("7-day quick wins");
+    expect(html).toContain("December 18, 2026");
+    expect(html).not.toContain("2026-12-18T");
+    expect(decodeHtmlEntities("it&rsquo;s a &mdash; line &#39;ok&#39;")).toBe("it\u2019s a \u2014 line 'ok'");
+    expect(collectCtaLabels("<h2>Explore.</h2><p>A quiet page.</p>", "A quiet page.")).toContain("explore");
+    const robotsExcerpt = clipComplete("User-agent: *\nAllow: /\n# you may not collect content for the corresponding use", 48);
+    expect(robotsExcerpt.endsWith("con")).toBe(false);
+    expect(robotsExcerpt.split("\n").every((line) => line.trim().length > 0)).toBe(true);
+    const wrapped = wrapWords("The local model was unreachable. This report is still complete, and a later rerun can refresh the narrative.", 36);
+    expect(wrapped.join(" ")).toContain("refresh the narrative");
+    expect(wrapped.some((line) => /refres$/.test(line) || /^h the/.test(line))).toBe(false);
 
     const pdf = renderPlainPdf(["Analytical Engines", "Evidence line"]);
     expect(pdf.subarray(0, 5).toString("latin1")).toBe("%PDF-");
@@ -179,7 +193,7 @@ describe("Full Signal Check audit and report", () => {
     expect(narrated.ollamaRetryable).toBe(false);
     expect(narrated.executiveSummary.toLowerCase()).toContain("meta description");
 
-    const localPdf = await renderReportPdf(report, html, { fetchImpl: (async () => { throw new Error("pdf down"); }) as typeof fetch });
+    const localPdf = await renderReportPdf(report, html, { allowBrowser: false, fetchImpl: (async () => { throw new Error("pdf down"); }) as typeof fetch });
     expect(localPdf.source).toBe("local");
     expect(localPdf.pdf.subarray(0, 4).toString("latin1")).toBe("%PDF");
     const remote = Buffer.from("%PDF-1.4\nremote");
@@ -188,6 +202,27 @@ describe("Full Signal Check audit and report", () => {
     });
     expect(servicePdf.source).toBe("pdf-service");
     expect(servicePdf.pdf.subarray(0, 8).toString("latin1")).toBe("%PDF-1.4");
+  });
+});
+
+describe("sitemap fallback", () => {
+  it("fetches public sitemap urls when the homepage html has no links and skips private hosts", async () => {
+    const shell = `<!doctype html><html><head><title>App</title></head><body><div id="root"></div></body></html>`;
+    const sitemap = `<urlset><url><loc>https://example.com/</loc></url><url><loc>https://example.com/about</loc></url><url><loc>http://127.0.0.1/secret</loc></url><url><loc>https://evil.test/about</loc></url></urlset>`;
+    const audit = await auditSite("https://example.com", {
+      fetchPage: async (url: string) => {
+        const pathname = new URL(url).pathname;
+        const page = (body: string, status = 200, type = "text/html") => ({ ok: status >= 200 && status < 400, status, finalUrl: url, body, ms: 1, contentType: type });
+        if (pathname === "/robots.txt") return page("User-agent: *\nAllow: /\n", 200, "text/plain");
+        if (pathname === "/sitemap.xml") return page(sitemap, 200, "application/xml");
+        if (pathname === "/llms.txt") return page("", 404, "text/plain");
+        if (pathname === "/about") return page("<html><head><title>About</title></head><body><h1>About</h1><p>We are a shop with enough words on the page to count as a real about page for this check.</p></body></html>");
+        return page(shell);
+      },
+    });
+    expect(audit.pages.map((page) => new URL(page.finalUrl).pathname)).toContain("/about");
+    expect(audit.discoveredLinks.join(" ")).not.toContain("127.0.0.1");
+    expect(audit.discoveredLinks.join(" ")).not.toContain("evil.test");
   });
 });
 

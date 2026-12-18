@@ -31,7 +31,21 @@ export type FullReport = {
   workingSessionNote: string;
   pagesRead: { url: string; status: number; title: string | null; ok: boolean; kind: string }[];
   limitations: string[];
-  pdfSource?: "pdf-service" | "local";
+  displayDate: string;
+  signalScore: number;
+  verdict: string;
+  crawlers: { name: string; access: "allowed" | "disallowed" | "unspecified" }[];
+  health: {
+    pagesRead: number;
+    https: boolean;
+    canonical: boolean;
+    robots: boolean;
+    sitemap: boolean;
+    llms: boolean;
+    schema: boolean;
+    contact: boolean;
+  };
+  pdfSource?: "pdf-service" | "chromium" | "local";
 };
 
 export type ReportBuyer = { name: string; businessName: string; website: string; industry: string; question: string };
@@ -53,11 +67,16 @@ function ev(page: { finalUrl: string } | null, observation: string, fallbackUrl:
   return [{ url: page?.finalUrl || fallbackUrl, observation }];
 }
 
+export function formatAuditDate(iso: string) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "the audit date";
+  return new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(d);
+}
 function creditDate(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "14 days from this report";
   d.setUTCDate(d.getUTCDate() + CREDIT_WINDOW_DAYS);
-  return d.toISOString().slice(0, 10);
+  return formatAuditDate(d.toISOString());
 }
 
 export function workingSessionNote(generatedAt: string) {
@@ -138,7 +157,7 @@ export function buildDeterministicReport(audit: SiteAudit, buyer: ReportBuyer, g
     title: audit.robots.found ? "robots.txt is published" : "robots.txt was not found",
     detail: audit.robots.found ? "A robots.txt file is how you tell crawlers which paths they may fetch." : "We requested /robots.txt and did not get a usable file.",
     action: "Publish a robots.txt that allows public pages and points at your sitemap.",
-    evidence: [{ url: audit.robots.url, observation: audit.robots.found ? `HTTP ${audit.robots.status}. Excerpt: ${audit.robots.excerpt.slice(0, 240) || "(empty)"}` : `HTTP ${audit.robots.status}. No robots.txt body.` }],
+    evidence: [{ url: audit.robots.url, observation: audit.robots.found ? `HTTP ${audit.robots.status}. Excerpt: ${audit.robots.excerpt || "(empty)"}` : `HTTP ${audit.robots.status}. No robots.txt body.` }],
   });
 
   add({
@@ -154,7 +173,7 @@ export function buildDeterministicReport(audit: SiteAudit, buyer: ReportBuyer, g
     title: audit.llms.found ? "llms.txt is published" : "llms.txt was not found",
     detail: audit.llms.found ? "llms.txt is a plain-language file some AI crawlers look for when they summarize a site." : "We requested /llms.txt. It is optional, and it was not there.",
     action: "Publish a short llms.txt that says who you are, what you offer, and which pages to read first.",
-    evidence: [{ url: audit.llms.url, observation: audit.llms.found ? `HTTP ${audit.llms.status}. Excerpt: ${audit.llms.excerpt.slice(0, 240)}` : `HTTP ${audit.llms.status}. No llms.txt body.` }],
+    evidence: [{ url: audit.llms.url, observation: audit.llms.found ? `HTTP ${audit.llms.status}. Excerpt: ${audit.llms.excerpt}` : `HTTP ${audit.llms.status}. No llms.txt body.` }],
   });
 
   const disallowed = audit.robots.crawlers.filter((c) => c.access === "disallowed");
@@ -351,8 +370,14 @@ export function buildDeterministicReport(audit: SiteAudit, buyer: ReportBuyer, g
   });
 
   const gapTitles = gaps.slice(0, 3).map((g) => g.title);
+  const signalScore = Math.round([technical, message, trust, conversion].reduce((sum, score) => sum + score.score, 0) / 4);
+  const verdict = signalScore >= 80
+    ? `The public pages we fetched are in strong shape.${gapTitles[0] ? ` First in the evidence: ${gapTitles[0]}.` : ""}`
+    : signalScore >= 60
+      ? `The public site is readable, with a short list of concrete fixes.${gapTitles[0] ? ` First in the evidence: ${gapTitles[0]}.` : ""}`
+      : `The fetch shows important gaps before this site reads clearly to visitors and to AI tools.${gapTitles[0] ? ` First in the evidence: ${gapTitles[0]}.` : ""}`;
   const summary = [
-    `This Full Signal Check reads only the public pages we fetched for ${buyer.businessName} (${siteUrl}) on ${generatedAt.slice(0, 10)}.`,
+    `This Full Signal Check reads only the public pages we fetched for ${buyer.businessName} (${siteUrl}) on ${formatAuditDate(generatedAt)}.`,
     `Scores, counted only from those checks: Technical / AI Readability ${technical.score}/100, Message Clarity ${message.score}/100, Trust & Authority ${trust.score}/100, Conversion Readiness ${conversion.score}/100.`,
     gapTitles.length ? `The first gaps in the evidence: ${gapTitles.join("; ")}.` : "The checks we could run did not surface a high-priority gap on the pages we fetched.",
     buyer.question ? `You asked: “${buyer.question.replace(/\s+/g, " ").slice(0, 400)}”. The findings stay with what the pages show.` : "",
@@ -374,11 +399,25 @@ export function buildDeterministicReport(audit: SiteAudit, buyer: ReportBuyer, g
     plan,
     workingSessionNote: workingSessionNote(generatedAt),
     pagesRead: pages.map((p) => ({ url: p.finalUrl || p.requestedUrl, status: p.status, title: p.title, ok: p.ok, kind: p.kind })),
+    displayDate: formatAuditDate(generatedAt),
+    signalScore,
+    verdict,
+    crawlers: audit.robots.crawlers,
+    health: {
+      pagesRead: pages.filter((p) => p.ok).length,
+      https: httpsOk,
+      canonical: canonicalOk,
+      robots: audit.robots.found,
+      sitemap: audit.sitemap.found,
+      llms: audit.llms.found,
+      schema: jsonOk,
+      contact: contactLink,
+    },
     limitations: [
       "Every finding cites a page we fetched or a file we requested. Nothing here is a ranking, a traffic estimate, or a revenue claim.",
-      "We read the homepage, robots.txt, sitemap.xml, llms.txt, and up to four more public pages linked from the homepage.",
+      "We read the homepage, robots.txt, sitemap.xml, llms.txt, and up to four more public pages. If the homepage HTML has no inner links, those pages come from sitemap.xml.",
       "Reviews, map listings, ad accounts, and what an AI assistant says in a live answer are outside this fetch.",
-      `Prepared ${generatedAt}. A later change to the site is not in this report.`,
+      `Prepared ${formatAuditDate(generatedAt)}. A later change to the site is not in this report.`,
     ],
   };
 }
@@ -387,11 +426,11 @@ export function reportToLines(report: FullReport): string[] {
   const lines: string[] = [
     report.businessName,
     report.website,
-    `Prepared ${report.generatedAt}`,
+    `Prepared ${report.displayDate || formatAuditDate(report.generatedAt)}`,
     report.industry ? `Industry: ${report.industry}` : "",
     "",
     "Executive summary",
-    ...wrap(report.executiveSummary, 92),
+    ...wrap(report.executiveSummary, 72),
     "",
     "Signal scorecard",
   ];
@@ -405,41 +444,60 @@ export function reportToLines(report: FullReport): string[] {
   lines.push("", "Detailed findings");
   for (const f of report.findings) {
     lines.push("", `${f.severity === "strength" ? "In place" : f.severity.toUpperCase()} · ${f.title}`);
-    lines.push(...wrap(f.detail, 92));
-    for (const e of f.evidence) lines.push(...wrap(`Evidence: ${e.observation} [${e.url}]`, 92));
-    if (f.severity !== "strength") lines.push(...wrap(`Do next: ${f.action}`, 92));
+    lines.push(...wrap(f.detail, 72));
+    for (const e of f.evidence) lines.push(...wrap(`Evidence: ${e.observation} [${e.url}]`, 72));
+    if (f.severity !== "strength") lines.push(...wrap(`Do next: ${f.action}`, 72));
   }
   for (const block of report.plan) {
     lines.push("", `${block.horizon}-day plan`);
     for (const item of block.items) {
       lines.push(`- ${item.title}`);
-      lines.push(...wrap(item.detail, 90).map((l) => `  ${l}`));
+      lines.push(...wrap(item.detail, 70).map((l) => `  ${l}`));
     }
   }
   if (report.question) {
     lines.push("", "What you asked");
-    lines.push(...wrap(report.question, 92));
+    lines.push(...wrap(report.question, 72));
   }
   lines.push("", "Working Session");
-  lines.push(...wrap(report.workingSessionNote, 92));
+  lines.push(...wrap(report.workingSessionNote, 72));
   lines.push("", "Limits of this report");
-  for (const item of report.limitations) lines.push(...wrap(`- ${item}`, 92));
+  for (const item of report.limitations) lines.push(...wrap(`- ${item}`, 72));
   lines.push("", `Narrative source: ${report.synthesisMode === "ollama" ? "local model, from these findings only" : "assembled directly from these findings"}.`);
   if (report.ollamaRetryable) lines.push("The local model was unreachable. This report is still complete, and a later rerun can refresh the narrative.");
   return lines.filter((l) => l !== undefined);
 }
 
-function wrap(text: string, width: number): string[] {
+function breakLongToken(token: string, width: number): string[] {
+  const parts: string[] = [];
+  let buf = "";
+  const flush = () => { if (buf) { parts.push(buf); buf = ""; } };
+  for (const ch of token) {
+    buf += ch;
+    if (buf.length >= 16 && /[\/.\-_?&=]/.test(ch)) flush();
+    else if (buf.length >= width) flush();
+  }
+  flush();
+  return parts.length ? parts : [token];
+}
+/** Wrap on spaces. A normal word is never cut in half. Only a long URL-like token breaks at punctuation. */
+export function wrapWords(text: string, width: number): string[] {
   const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
   if (!words.length) return [""];
   const out: string[] = [];
   let line = "";
+  const push = (part: string) => {
+    if (!line) line = part;
+    else if (line.length + 1 + part.length <= width) line += " " + part;
+    else { out.push(line); line = part; }
+  };
   for (const word of words) {
-    const chunk = word.length > width ? word.slice(0, width) : word;
-    if (!line) line = chunk;
-    else if ((line + " " + chunk).length <= width) line += " " + chunk;
-    else { out.push(line); line = chunk; }
+    if (word.length <= width) push(word);
+    else for (const part of breakLongToken(word, width)) push(part);
   }
   if (line) out.push(line);
   return out;
+}
+function wrap(text: string, width: number) {
+  return wrapWords(text, width);
 }

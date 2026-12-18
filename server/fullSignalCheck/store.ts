@@ -29,7 +29,7 @@ export type FullOrder = {
   synthesisMode?: "ollama" | "deterministic_fallback";
   ollamaRetryable?: boolean;
   ollamaError?: string;
-  pdfSource?: "pdf-service" | "local";
+  pdfSource?: "pdf-service" | "chromium" | "local";
   fulfillmentError?: string;
   rejectedReason?: string;
 };

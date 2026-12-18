@@ -63,6 +63,7 @@ const CTA_PATTERNS: { label: string; re: RegExp }[] = [
   { label: "talk to us", re: /talk to us/i },
   { label: "call us", re: /call us/i },
 ];
+const CONTROL_ACTION = /^(explore|start|read|view|shop|book|learn|buy|join|subscribe|contact|schedule)(?:\b[\s\S]*)?$/i;
 
 const KEY_RULES: { kind: Exclude<PageKind, "home" | "other">; re: RegExp }[] = [
   { kind: "contact", re: /\b(contact|get-in-touch|reach-us|talk-to)\b/i },
@@ -71,11 +72,50 @@ const KEY_RULES: { kind: Exclude<PageKind, "home" | "other">; re: RegExp }[] = [
   { kind: "pricing", re: /\b(pricing|plans|packages|fees)\b/i },
 ];
 
-const decodeEntities = (s: string) => s
-  .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-  .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-  .replace(/&#(\d+);/g, (_m, d) => String.fromCharCode(Number(d) || 32));
-const clip = (s: string, n: number) => decodeEntities(s).replace(/\s+/g, " ").trim().slice(0, n);
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'",
+  rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", sbquo: "\u201a",
+  mdash: "\u2014", ndash: "\u2013", hellip: "\u2026", bull: "\u2022",
+  copy: "\u00a9", reg: "\u00ae", trade: "\u2122",
+};
+function entityChar(code: number) {
+  if (!Number.isFinite(code) || code <= 0 || code > 0x10ffff) return "";
+  try { return String.fromCodePoint(code); } catch { return ""; }
+}
+/** Decode named, decimal, and hex entities, including one level of double-encoding. */
+export function decodeHtmlEntities(input: string): string {
+  let s = input;
+  for (let pass = 0; pass < 2; pass++) {
+    s = s
+      .replace(/&#x([0-9a-f]+);/gi, (_m, h) => entityChar(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (_m, d) => entityChar(Number(d)))
+      .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+  }
+  return s;
+}
+const clip = (s: string, n: number) => decodeHtmlEntities(s).replace(/\s+/g, " ").trim().slice(0, n);
+/** Keep whole lines or a whole sentence so an excerpt never ends mid-word. */
+export function clipComplete(text: string, max = 480): string {
+  const clean = decodeHtmlEntities(text).replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const lines = clean.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (lines.length > 1) {
+    const kept: string[] = [];
+    let used = 0;
+    for (const line of lines) {
+      if (kept.length && used + line.length + 1 > max) break;
+      if (!kept.length && line.length > max) break;
+      kept.push(line);
+      used += line.length + 1;
+      if (kept.length >= 10) break;
+    }
+    if (kept.length) return kept.join("\n");
+  }
+  const slice = clean.replace(/\s+/g, " ").slice(0, max);
+  const sentence = slice.match(/^[\s\S]*[.!?](?=\s|$)/);
+  if (sentence && sentence[0].trim().length >= 40) return sentence[0].trim();
+  return slice.replace(/\s+\S*$/, "").trim() || slice.trim();
+}
 
 function metaContent(html: string, key: string, attr = "name") {
   const re = new RegExp(`<meta\\b[^>]*${attr}\\s*=\\s*["']${key}["'][^>]*>`, "i");
@@ -105,7 +145,7 @@ export function parseHtmlPage(html: string, requestedUrl: string, finalUrl: stri
     } catch { return []; }
   }).slice(0, 8);
   const social = Array.from(new Set(Array.from(html.matchAll(/href\s*=\s*["']https?:\/\/(?:www\.)?(facebook|instagram|linkedin|x|twitter|youtube|tiktok|pinterest)\.com[^"']*/gi)).map((m) => m[1].toLowerCase().replace("twitter", "x"))));
-  const ctaPhrases = CTA_PATTERNS.filter((p) => p.re.test(text)).map((p) => p.label);
+  const ctaPhrases = collectCtaLabels(html, text);
   const priceSnippets = Array.from(text.matchAll(/\$\s?\d[\d,]*(?:\.\d{2})?/g)).map((m) => m[0]).slice(0, 4);
   const canonicalTag = html.match(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/i)?.[0] || "";
   const canonical = clip(canonicalTag.match(/href\s*=\s*["']([^"']+)["']/i)?.[1] || "", 300) || null;
@@ -130,6 +170,20 @@ export function parseHtmlPage(html: string, requestedUrl: string, finalUrl: stri
   };
 }
 
+export function collectCtaLabels(html: string, visible: string): string[] {
+  const labels = new Set<string>();
+  for (const pattern of CTA_PATTERNS) if (pattern.re.test(visible)) labels.add(pattern.label);
+  const controls = Array.from(html.matchAll(/<(a|button|h1|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi))
+    .map((match) => decodeHtmlEntities(match[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim())
+    .filter((text) => text.length > 0 && text.length <= 80);
+  for (const raw of controls) {
+    const text = raw.replace(/[.!?]+$/g, "").trim();
+    const lead = text.match(CONTROL_ACTION);
+    if (lead) labels.add(lead[1].toLowerCase());
+  }
+  return [...labels];
+}
+
 export function discoverKeyPages(html: string, baseUrl: string, limit = 4): { url: string; kind: PageKind }[] {
   let base: URL;
   try { base = new URL(baseUrl); } catch { return []; }
@@ -152,10 +206,14 @@ export function discoverKeyPages(html: string, baseUrl: string, limit = 4): { ur
     const rule = KEY_RULES.find((r) => r.re.test(hay));
     found.push({ url: normalized, kind: rule?.kind || "other", score: rule ? KEY_RULES.length - KEY_RULES.indexOf(rule) : 0 });
   }
+  return pickDiverse(found, limit);
+}
+
+function pickDiverse(found: { url: string; kind: PageKind; score: number }[], limit: number) {
   const picked: { url: string; kind: PageKind }[] = [];
   const seen = new Set<string>();
   for (const kind of ["contact", "about", "services", "pricing"] as const) {
-    const best = found.filter((f) => f.kind === kind).sort((a, b) => b.score - a.score)[0];
+    const best = found.filter((item) => item.kind === kind).sort((a, b) => b.score - a.score)[0];
     if (best && !seen.has(best.url)) { seen.add(best.url); picked.push({ url: best.url, kind }); }
   }
   for (const extra of found) {
@@ -165,6 +223,32 @@ export function discoverKeyPages(html: string, baseUrl: string, limit = 4): { ur
     picked.push({ url: extra.url, kind: extra.kind });
   }
   return picked.slice(0, limit);
+}
+
+/** Public same-host pages named in a sitemap, used when the homepage HTML has no inner links. */
+export function urlsFromSitemap(xml: string, pageUrl: string, limit = 4): { url: string; kind: PageKind }[] {
+  let base: URL;
+  try { base = new URL(pageUrl); } catch { return []; }
+  const host = base.hostname.replace(/^www\./, "");
+  const found: { url: string; kind: PageKind; score: number }[] = [];
+  const seen = new Set<string>();
+  for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
+    const assessed = assessPublicUrl(decodeHtmlEntities(match[1].trim()));
+    if (!assessed.ok) continue;
+    const url = assessed.url;
+    if (url.hostname.replace(/^www\./, "") !== host) continue;
+    if (/\.(pdf|jpe?g|png|gif|webp|svg|zip|css|js|mp4|xml)$/i.test(url.pathname)) continue;
+    url.hash = "";
+    const normalized = url.toString();
+    if (seen.has(normalized)) continue;
+    if (normalized.replace(/\/$/, "") === base.toString().replace(/\/$/, "")) continue;
+    if (url.pathname === "/" || /^\/index\.html?$/i.test(url.pathname)) continue;
+    seen.add(normalized);
+    const rule = KEY_RULES.find((item) => item.re.test(`${url.pathname}`));
+    found.push({ url: normalized, kind: rule?.kind || "other", score: rule ? KEY_RULES.length - KEY_RULES.indexOf(rule) : 0 });
+    if (found.length >= 40) break;
+  }
+  return pickDiverse(found, limit);
 }
 
 type RobotGroup = { agents: string[]; disallow: string[]; allow: string[] };
@@ -254,7 +338,7 @@ export async function auditSite(website: string, deps: AuditDeps = {}): Promise<
     url: robotsFetched.finalUrl || robotsUrl,
     found: robotsFetched.ok && robotsFetched.status === 200 && robotsText.trim().length > 0,
     status: robotsFetched.status,
-    excerpt: clip(robotsText, 500),
+    excerpt: clipComplete(robotsText, 480),
     crawlers: AI_CRAWLERS.map((name) => ({ name, access: robotsText ? crawlerAccess(robotsText, name) : "unspecified" })),
   };
   const sitemapBody = sitemapFetched.ok && sitemapFetched.status === 200 ? sitemapFetched.body : "";
@@ -265,8 +349,9 @@ export async function auditSite(website: string, deps: AuditDeps = {}): Promise<
     urlCount: sitemapBody ? Math.min((sitemapBody.match(/<loc>/gi) || []).length, 5000) : null,
   };
   const llmsBody = llmsFetched.ok && llmsFetched.status === 200 ? llmsFetched.body : "";
-  const llms = { url: llmsFetched.finalUrl || llmsUrl, found: llmsBody.trim().length > 0, status: llmsFetched.status, excerpt: clip(llmsBody, 500) };
-  const discovered = homepage.ok ? discoverKeyPages(homeFetched.body, homepage.finalUrl, maxPages) : [];
+  const llms = { url: llmsFetched.finalUrl || llmsUrl, found: llmsBody.trim().length > 0, status: llmsFetched.status, excerpt: clipComplete(llmsBody, 480) };
+  let discovered = homepage.ok ? discoverKeyPages(homeFetched.body, homepage.finalUrl, maxPages) : [];
+  if (!discovered.length && sitemapBody) discovered = urlsFromSitemap(sitemapBody, homepage.finalUrl || assessed.url.toString(), maxPages);
   const pages: PageSnapshot[] = [];
   const fetchedPages = await Promise.all(discovered.map(async (item) => {
     const res = await fetchPage(item.url, 250_000, timeoutMs);

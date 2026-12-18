@@ -3,7 +3,7 @@ import path from "path";
 import { auditSite, type AuditDeps } from "./audit";
 import { deliverEmail, buildFullReportEmail, type OutboundMail, type SendResult } from "./email";
 import { buildDeterministicReport, type FullReport } from "./report";
-import { renderReportHtml, renderReportPdf } from "./render";
+import { composeReportHtml, renderReportHtml, renderReportPdf } from "./render";
 import { applySynthesis } from "./synthesize";
 import {
   claimFulfillmentLock, readOrder, readReportFiles, releaseFulfillmentLock, sentMarkerPath, updateOrder, writeReportFiles,
@@ -71,7 +71,7 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
     await updateOrder(orderId, { status: "fulfilling", paidAt: fresh.paidAt || new Date().toISOString() });
     const stored = await readReportFiles(fresh.token);
     let report: FullReport;
-    let pdfSource: "pdf-service" | "local";
+    let pdfSource: "pdf-service" | "chromium" | "local";
     if (stored) {
       report = stored.json as FullReport;
       pdfSource = report.pdfSource || "local";
@@ -82,7 +82,7 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
         name: fresh.name, businessName: fresh.businessName, website: fresh.website, industry: fresh.industry, question: fresh.question,
       }, now().toISOString());
       report = deps.synthesize ? await deps.synthesize(draft) : await applySynthesis(draft);
-      const html = renderReportHtml(report);
+      const html = deps.renderPdf ? renderReportHtml(report) : await composeReportHtml(report);
       const rendered = deps.renderPdf ? await deps.renderPdf(report, html) : await renderReportPdf(report, html);
       pdfSource = rendered.source;
       report = { ...report, pdfSource };
