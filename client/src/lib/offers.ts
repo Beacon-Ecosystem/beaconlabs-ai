@@ -8,6 +8,13 @@
 // The earlier buy.stripe.com Payment Link was retired because Beacon does not send buyers to Stripe-hosted pages.
 export const WORKING_SESSION_PAYMENT_LINK = "/working-session/";
 
+// Display only. The server charges 4900 cents and ignores any amount sent by the browser.
+export const FULL_SIGNAL_CHECK_CENTS = 4900;
+export const FULL_SIGNAL_CHECK_LABEL = "$49";
+export const FULL_SIGNAL_CHECK_HREF = "/signal-check/full";
+export const FULL_SIGNAL_CHECK_CREDIT_NOTE =
+  "The $49 Full Signal Check can be credited toward a $297 Working Session booked within 14 days.";
+
 export const CONTACT_EMAIL = "hello@beaconlabs.ai";
 
 // Black Friday: $100 off. $197 instead of $297, from 12:01 AM ET Nov 27 until 12:01 AM ET Dec 12, 2026 (= 2026-12-12T05:01:00Z).

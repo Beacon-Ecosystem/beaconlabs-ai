@@ -6,6 +6,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import SignalCheck from "./pages/SignalCheck";
+import SignalCheckFull from "./pages/SignalCheckFull";
+import SignalCheckFullConfirmation from "./pages/SignalCheckFullConfirmation";
 import Privacy from "./pages/Privacy";
 import FounderBrief from "./pages/FounderBrief";
 import PatchPilotResource from "./pages/PatchPilotResource";
@@ -37,6 +39,8 @@ function Router() {
       <Route path={"/audit"}>
         <Redirect to="/signal-check" replace />
       </Route>
+      <Route path={"/signal-check/full/confirmation"} component={SignalCheckFullConfirmation} />
+      <Route path={"/signal-check/full"} component={SignalCheckFull} />
       <Route path={"/signal-check"} component={SignalCheck} />
       <Route path={"/founder-brief"} component={FounderBrief} />
       <Route path={"/patchpilot"} component={PatchPilotResource} />

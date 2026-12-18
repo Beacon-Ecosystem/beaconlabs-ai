@@ -24,7 +24,12 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
     expect(home).toContain("$15,000");
     expect(home).toContain("$6,000 a month");
     expect(home).toContain("within five business days");
-    expect(offers).toContain("PLACEHOLDER: BOB PASTES THE STRIPE PAYMENT LINK HERE");
+    expect(offers).toContain('WORKING_SESSION_PAYMENT_LINK = "/working-session/"');
+    expect(offers).toContain('FULL_SIGNAL_CHECK_LABEL = "$49"');
+    expect(offers).toContain("The $49 Full Signal Check can be credited toward a $297 Working Session booked within 14 days.");
+    expect(sc).toContain("Full Signal Check");
+    expect(sc).toContain("FULL_SIGNAL_CHECK_CREDIT_NOTE");
+    expect(sc).toContain("$297");
     const all = home + sc + src("client/src/components/Navbar.tsx") + src("client/src/components/Footer.tsx");
     for (const banned of ["ROAS", "Strategy Call", "strategy call", "24/7", "Slack channel", "discovery call", "guarantee", "does not begin an automatic scan"]) {
       expect(all).not.toContain(banned);
@@ -33,8 +38,15 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
 
   it("retires the Blueprint checkout and audit API", () => {
     const server = src("server/index.ts");
-    expect(server).not.toContain("paymentIntents.create");
     expect(server).toContain('app.all(["/api/blueprint/*", "/api/audit"]');
+    expect(server).toContain("mountFullSignalWebhook");
+    expect(server).not.toContain("/api/blueprint/checkout");
+    const flow = src("server/fullSignalCheck/stripeFlow.ts");
+    const price = src("server/fullSignalCheck/config.ts");
+    expect(flow).toContain("paymentIntents.create");
+    expect(flow).not.toContain("payment_method_types");
+    expect(price).toContain("FULL_SIGNAL_CHECK_CENTS = 4900");
+    expect(flow).toContain('offer: FULL_SIGNAL_OFFER');
     expect(src("ops/nginx/beaconlabs-ai.conf")).toMatch(/location = \/api\/generate-report-page \{\s*return 410;/);
   });
 });

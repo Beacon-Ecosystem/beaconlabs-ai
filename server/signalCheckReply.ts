@@ -123,26 +123,52 @@ async function logReply(entry: Record<string, unknown>) {
 }
 
 // ───────────────────────── safe site reading ─────────────────────────
-function privateAddress(addr: string): boolean {
-  if (net.isIPv4(addr)) {
-    const [a, b] = addr.split(".").map(Number);
+/** True for loopback, link-local, private, CGNAT, multicast, and IPv6 unique-local addresses. */
+export function isPrivateAddress(addr: string): boolean {
+  const raw = addr.trim().toLowerCase().replace(/^\[|\]$/g, "");
+  if (raw.startsWith("::ffff:")) return isPrivateAddress(raw.slice(7));
+  if (net.isIPv4(raw)) {
+    const [a, b] = raw.split(".").map(Number);
     return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
       (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224;
   }
-  const v = addr.toLowerCase();
-  if (v.startsWith("::ffff:")) return privateAddress(v.slice(7));
+  const v = raw;
   return v === "::" || v === "::1" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe8") || v.startsWith("fe9") || v.startsWith("fea") || v.startsWith("feb") || v.startsWith("ff");
+}
+/** Every resolved address must be public, so a name that also points inside our network is refused outright. */
+export function addressesArePublic(addresses: string[]): boolean {
+  return addresses.length > 0 && addresses.every((addr) => !isPrivateAddress(addr));
+}
+export type PublicUrlAssessment =
+  | { ok: true; url: URL }
+  | { ok: false; reason: "bad_url" | "bad_scheme" | "bad_port" | "blocked_host" };
+
+/** Synchronous refusal of non-public targets. IP literals are refused before any socket is opened. */
+export function assessPublicUrl(raw: string): PublicUrlAssessment {
+  let u: URL;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "https://" + raw); }
+  catch { return { ok: false, reason: "bad_url" }; }
+  if (!/^https?:$/.test(u.protocol)) return { ok: false, reason: "bad_scheme" };
+  if (u.username || u.password) return { ok: false, reason: "blocked_host" };
+  if (u.port && u.port !== "80" && u.port !== "443") return { ok: false, reason: "bad_port" };
+  let host = u.hostname.toLowerCase().replace(/\.$/, "");
+  if (host.startsWith("[") && host.endsWith("]")) host = host.slice(1, -1);
+  if (!host || net.isIP(host) || isPrivateAddress(host)) return { ok: false, reason: "blocked_host" };
+  if (
+    host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".arpa") ||
+    !host.includes(".") || /^\d+$/.test(host) || /^(\d+\.){1,2}\d+$/.test(host)
+  ) return { ok: false, reason: "blocked_host" };
+  return { ok: true, url: u };
 }
 function guardedLookup(hostname: string, opts: any, cb: (err: Error | null, address?: any, family?: number) => void) {
   dns.lookup(hostname, { all: true }, (err, addrs) => {
     if (err) return cb(err);
-    // Every address must be public, so a name that also points inside our network is refused outright.
-    if (!addrs.length || addrs.some((a) => privateAddress(a.address))) return cb(new Error("blocked address"));
+    if (!addressesArePublic(addrs.map((a) => a.address))) return cb(new Error("blocked address"));
     if (opts && opts.all) return cb(null, addrs.map((a) => ({ address: a.address, family: a.family })));
     cb(null, addrs[0].address, addrs[0].family);
   });
 }
-type Fetched = { ok: boolean; status: number; finalUrl: string; body: string; ms: number; contentType: string; error?: string };
+export type Fetched = { ok: boolean; status: number; finalUrl: string; body: string; ms: number; contentType: string; error?: string };
 function fetchOnce(u: URL, maxBytes: number, timeoutMs: number): Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }> {
   return new Promise((resolve, reject) => {
     const lib = u.protocol === "https:" ? https : http;
@@ -160,22 +186,32 @@ function fetchOnce(u: URL, maxBytes: number, timeoutMs: number): Promise<{ statu
 }
 async function safeFetch(raw: string, maxBytes = MAX_BODY_BYTES, timeoutMs = FETCH_TIMEOUT_MS): Promise<Fetched> {
   const t0 = Date.now();
-  let u: URL;
-  try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "https://" + raw); } catch { return { ok: false, status: 0, finalUrl: raw, body: "", ms: 0, contentType: "", error: "bad_url" }; }
+  let current = "";
   try {
+    const first = assessPublicUrl(raw);
+    if (!first.ok) return { ok: false, status: 0, finalUrl: raw, body: "", ms: 0, contentType: "", error: first.reason };
+    let u = first.url;
+    current = u.toString();
     for (let hop = 0; hop < 4; hop++) {
-      if (!/^https?:$/.test(u.protocol)) throw new Error("bad_scheme");
-      if (u.port && !["80", "443"].includes(u.port)) throw new Error("bad_port");
-      const h = u.hostname.toLowerCase();
-      if (net.isIP(h) || h === "localhost" || h.endsWith(".local") || h.endsWith(".internal") || !h.includes(".")) throw new Error("blocked_host");
       const r = await fetchOnce(u, maxBytes, timeoutMs);
-      if ([301, 302, 303, 307, 308].includes(r.status) && r.headers.location) { u = new URL(String(r.headers.location), u); continue; }
+      if ([301, 302, 303, 307, 308].includes(r.status) && r.headers.location) {
+        let nextRaw = "";
+        try { nextRaw = new URL(String(r.headers.location), u).toString(); } catch { throw new Error("bad_url"); }
+        const next = assessPublicUrl(nextRaw);
+        if (!next.ok) throw new Error(next.reason);
+        u = next.url;
+        current = u.toString();
+        continue;
+      }
       return { ok: r.status >= 200 && r.status < 400, status: r.status, finalUrl: u.toString(), body: r.body, ms: Date.now() - t0, contentType: String(r.headers["content-type"] || "") };
     }
     throw new Error("too_many_redirects");
   } catch (err) {
-    return { ok: false, status: 0, finalUrl: u.toString(), body: "", ms: Date.now() - t0, contentType: "", error: err instanceof Error ? err.message.slice(0, 60) : "error" };
+    return { ok: false, status: 0, finalUrl: current || raw, body: "", ms: Date.now() - t0, contentType: "", error: err instanceof Error ? err.message.slice(0, 60) : "error" };
   }
+}
+export async function fetchPublic(raw: string, maxBytes = MAX_BODY_BYTES, timeoutMs = FETCH_TIMEOUT_MS): Promise<Fetched> {
+  return safeFetch(raw, maxBytes, timeoutMs);
 }
 const decodeEntities = (s: string) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&#(\d+);/g, (_m, d) => String.fromCharCode(Number(d) || 32));
 const clip = (s: string, n: number) => decodeEntities(s).replace(/\s+/g, " ").trim().slice(0, n);

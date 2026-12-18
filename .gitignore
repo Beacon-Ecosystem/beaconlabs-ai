@@ -110,3 +110,7 @@ temp/
 
 # Local intake copies (Nov 26, 2026)
 intake/
+
+# Editor backups and local Full Signal Check data (production data lives in /var/lib)
+*.bak
+.signal-check-data/

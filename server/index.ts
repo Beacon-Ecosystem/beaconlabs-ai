@@ -3,6 +3,7 @@ import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { processSignalCheck, signalCheckIpHash, signalCheckRateLimited } from "./signalCheckReply";
+import { mountFullSignalRoutes, mountFullSignalWebhook } from "./fullSignalCheck/routes";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -254,7 +255,10 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
+  // Stripe signs the raw body. This route has to be mounted before express.json().
+  mountFullSignalWebhook(app);
   app.use(express.json());
+  mountFullSignalRoutes(app);
 
   // ─────────────────────────────────────────────────────────────
   // Audit / Signal Check form submission endpoint

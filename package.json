@@ -9,6 +9,8 @@
     "start": "NODE_ENV=production node dist/index.js",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke:signal-check": "tsx scripts/smoke-signal-check-full.ts",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -60,7 +62,7 @@
     "recharts": "^2.15.2",
     "sonner": "^2.0.7",
     "streamdown": "^1.4.0",
-    "stripe": "^20.4.1",
+    "stripe": "^23.2.0",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
