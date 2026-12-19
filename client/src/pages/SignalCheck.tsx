@@ -19,8 +19,9 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FullSignalCheckCheckout from "@/components/FullSignalCheckCheckout";
 import { Checkbox } from "@/components/ui/checkbox";
-import { isBlackFriday, workingSessionHref } from "@/lib/offers";
+import { FULL_SIGNAL_CHECK_CREDIT_NOTE, FULL_SIGNAL_CHECK_LABEL, isBlackFriday, workingSessionHref } from "@/lib/offers";
 
 const benefits = [
   {
@@ -234,13 +235,21 @@ export default function SignalCheck() {
             tool who to trust. If I can help, you'll get a short written snapshot within five
             business days.
           </p>
-          <a
-            href="#signal-check-form"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors text-lg"
-          >
-            Request My Free Signal Check
-            <ArrowRight className="w-5 h-5" />
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#signal-check-form"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors text-lg"
+            >
+              Request My Free Signal Check
+              <ArrowRight className="w-5 h-5" />
+            </a>
+            <a
+              href="#full-signal-check"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-[#00d4ff] text-[#00d4ff] font-bold rounded-lg hover:bg-[#00d4ff]/10 transition-colors text-lg"
+            >
+              Get the {FULL_SIGNAL_CHECK_LABEL} Full Signal Check
+            </a>
+          </div>
         </motion.div>
       </section>
 
@@ -297,32 +306,69 @@ export default function SignalCheck() {
         </div>
       </section>
 
-      {/* Form */}
-      {/* Working Session: the paid door */}
-      <section className="py-16 px-6">
-        <div className="max-w-3xl mx-auto rounded-xl border border-[#00d4ff]/30 bg-[#00d4ff]/5 p-8">
-          <p className="text-sm font-medium uppercase tracking-widest text-[#00d4ff]">Want the full picture?</p>
-          <h2 className="mt-3 text-2xl md:text-3xl font-bold">Signal Check Working Session</h2>
-          <p className="mt-3 text-xl text-white">
-            {isBlackFriday() ? "$197 instead of $297. Black Friday: $100 off, from 12:01 AM ET Nov 27 until 12:01 AM ET Dec 12, 2026." : "$297"}
+      <section className="py-16 px-6" id="signal-check-offers">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-3">Choose the depth you want</h2>
+          <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
+            The free first read stays free. The Full Signal Check is the automated report. The Working Session is me, in writing.
           </p>
-          <ul className="mt-5 list-disc space-y-2 pl-5 text-gray-300">
-            <li>Up to seven findings, in order of what to fix first</li>
-            <li>A 30/60/90-day action brief</li>
-            <li>A 15-minute recorded walkthrough you can watch when it suits you</li>
-            <li>One round of written follow-up questions within 14 days</li>
-          </ul>
-          <p className="mt-5 text-gray-400">
-            I confirm within one business day whether I can help. If I can't, you get a full refund. Delivery is
-            within seven business days. All in writing, no calls.
-          </p>
-          <a
-            href={workingSessionHref()}
-            className="mt-6 inline-flex items-center gap-2 px-6 py-3 border border-[#00d4ff] text-[#00d4ff] font-semibold rounded-lg hover:bg-[#00d4ff]/10 transition-colors"
-          >
-            Book a Working Session
-            <ArrowRight className="w-5 h-5" />
-          </a>
+          <div className="grid lg:grid-cols-3 gap-6">
+            <article className="rounded-xl border border-white/10 bg-white/5 p-6 flex flex-col">
+              <p className="text-sm font-medium uppercase tracking-widest text-gray-400">No card</p>
+              <h3 className="mt-3 text-2xl font-bold">Free first read</h3>
+              <p className="mt-2 text-xl">$0</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-gray-300 text-sm flex-1">
+                <li>A short written snapshot, usually in your inbox within a few minutes</li>
+                <li>What the public front page says, and one place to look first</li>
+                <li>The fuller written Signal Check still follows from me</li>
+              </ul>
+              <a href="#signal-check-form" className="mt-6 inline-flex items-center gap-2 text-[#00d4ff] font-semibold">
+                Request the free first read <ArrowRight className="w-4 h-4" />
+              </a>
+            </article>
+            <article className="rounded-xl border border-[#00d4ff]/40 bg-[#00d4ff]/5 p-6 flex flex-col">
+              <p className="text-sm font-medium uppercase tracking-widest text-[#00d4ff]">Automated PDF</p>
+              <h3 className="mt-3 text-2xl font-bold">Full Signal Check</h3>
+              <p className="mt-2 text-xl">{FULL_SIGNAL_CHECK_LABEL}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-gray-300 text-sm flex-1">
+                <li>Multi-page site and technical audit</li>
+                <li>AI and search readability, including structured data</li>
+                <li>Trust, authority, and conversion checks</li>
+                <li>A prioritized 30/60/90-day action plan</li>
+                <li>Emailed to you with a private report link and a PDF</li>
+              </ul>
+              <p className="mt-4 text-sm text-gray-300">{FULL_SIGNAL_CHECK_CREDIT_NOTE}</p>
+              <a href="#full-signal-check" className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors">
+                Get the {FULL_SIGNAL_CHECK_LABEL} report <ArrowRight className="w-4 h-4" />
+              </a>
+            </article>
+            <article className="rounded-xl border border-white/10 bg-white/5 p-6 flex flex-col">
+              <p className="text-sm font-medium uppercase tracking-widest text-gray-400">With me</p>
+              <h3 className="mt-3 text-2xl font-bold">Working Session</h3>
+              <p className="mt-2 text-xl">
+                {isBlackFriday() ? "$197 instead of $297. Black Friday: $100 off, from 12:01 AM ET Nov 27 until 12:01 AM ET Dec 12, 2026." : "$297"}
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-gray-300 text-sm flex-1">
+                <li>Up to seven findings, in order of what to fix first</li>
+                <li>A 30/60/90-day action brief</li>
+                <li>A 15-minute recorded walkthrough you can watch when it suits you</li>
+                <li>One round of written follow-up questions within 14 days</li>
+              </ul>
+              <p className="mt-4 text-sm text-gray-400">
+                I confirm within one business day whether I can help. If I can't, you get a full refund. Delivery is within seven business days. All in writing, no calls.
+              </p>
+              <p className="mt-3 text-sm text-gray-300">{FULL_SIGNAL_CHECK_CREDIT_NOTE}</p>
+              <a href={workingSessionHref()} className="mt-6 inline-flex items-center gap-2 px-5 py-3 border border-[#00d4ff] text-[#00d4ff] font-semibold rounded-lg hover:bg-[#00d4ff]/10 transition-colors">
+                Book a Working Session <ArrowRight className="w-4 h-4" />
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="full-signal-check" className="px-6 pb-8">
+        <div className="max-w-2xl mx-auto">
+          <FullSignalCheckCheckout />
         </div>
       </section>
 
