@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /signal-check/full/confirmation
+
+Sitemap: https://beaconlabs.ai/sitemap.xml
