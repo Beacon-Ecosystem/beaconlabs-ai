@@ -26,6 +26,160 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beaconlabs.ai/#organization",
+      "name": "Beacon Labs",
+      "url": "https://beaconlabs.ai/",
+      "logo": "https://beaconlabs.ai/brand/beacon-mark-192.png",
+      "description": "Beacon Labs is the B2B systems practice of Beacon Momentum, LLC, run by Bob Burr. Organizations get written findings and one honest next step, delivered in writing with no sales calls. Bob Burr runs a home lab with a single human and lots of automation, to teach people that this is the future of liberating, not oppressing or depriving humans.",
+      "email": "hello@beaconlabs.ai",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://beaconmomentum.com/#organization",
+        "name": "Beacon Momentum",
+        "legalName": "Beacon Momentum LLC",
+        "url": "https://beaconmomentum.com/",
+        "logo": "https://beaconmomentum.com/brand/beacon-mark-512.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Bob Burr"
+        }
+      },
+      "founder": {
+        "@id": "https://beaconlabs.ai/#bob-burr"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://beaconlabs.ai/#bob-burr",
+      "name": "Bob Burr",
+      "jobTitle": "Founder, Beacon Labs",
+      "worksFor": {
+        "@id": "https://beaconlabs.ai/#organization"
+      },
+      "url": "https://beaconmomentum.com/about"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beaconlabs.ai/#website",
+      "name": "Beacon Labs",
+      "url": "https://beaconlabs.ai/",
+      "publisher": {
+        "@id": "https://beaconlabs.ai/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://beaconlabs.ai/signal-check#service",
+      "name": "Signal Check",
+      "serviceType": "Written business visibility review",
+      "url": "https://beaconlabs.ai/signal-check",
+      "provider": {
+        "@id": "https://beaconlabs.ai/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience"
+      },
+      "description": "Free. Send your website and the one question on your mind. If Bob can help, you get a short written snapshot within five business days, with what he checked and when, and his honest read on what to look at first.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Signal Check",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://beaconlabs.ai/signal-check"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://beaconlabs.ai/signal-check/full#service",
+      "name": "Full Signal Check",
+      "serviceType": "Automated written website and AI-readiness audit PDF",
+      "url": "https://beaconlabs.ai/signal-check/full",
+      "provider": {
+        "@id": "https://beaconlabs.ai/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience"
+      },
+      "description": "Automated written PDF audit of your website's public visibility, trust signals, and AI readiness, delivered by email after payment on the Beacon Labs site through Stripe. Credited toward a $297 Working Session booked within 14 days.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Full Signal Check",
+        "price": "49",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://beaconlabs.ai/signal-check/full"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://beaconlabs.ai/working-session/#service",
+      "name": "Signal Check Working Session",
+      "serviceType": "Written business review and action plan",
+      "url": "https://beaconlabs.ai/working-session/",
+      "provider": {
+        "@id": "https://beaconlabs.ai/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience"
+      },
+      "description": "Up to seven findings in order of what to fix first, a 30/60/90-day action brief, a 15-minute recorded walkthrough, and one round of written follow-up questions within 14 days. Delivery within seven business days. If Bob can't help, full refund. All in writing, no calls.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Signal Check Working Session",
+        "price": "297",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://beaconlabs.ai/working-session/"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://beaconlabs.ai/#operator-engagement",
+      "name": "90-Day Operator Engagement",
+      "serviceType": "Hands-on operator support for organizations",
+      "url": "https://beaconlabs.ai/#work",
+      "provider": {
+        "@id": "https://beaconlabs.ai/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience"
+      },
+      "description": "For founders, small teams, and nonprofits that need an operator without making a hire. Written review and 90-day plan in week one, agreed hands-on work, a weekly written status brief, written answers within one business day, and a handoff document at the end. Inquiry only; starts with a written proposal.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "90-Day Operator Engagement, per 90 days",
+          "price": "15000",
+          "priceCurrency": "USD",
+          "description": "Founding terms for a January start. By inquiry.",
+          "url": "https://beaconlabs.ai/#work"
+        },
+        {
+          "@type": "Offer",
+          "name": "90-Day Operator Engagement, monthly",
+          "description": "Founding terms for a January start. By inquiry.",
+          "url": "https://beaconlabs.ai/#work",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "6000",
+            "priceCurrency": "USD",
+            "unitText": "month",
+            "billingDuration": "P1M"
+          }
+        }
+      ]
+    }
+  ]
+}
+    <\/script>
   </head>
 
   <body>

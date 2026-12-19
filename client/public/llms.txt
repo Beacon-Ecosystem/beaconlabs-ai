@@ -1,0 +1,24 @@
+# Beacon Labs
+
+> Beacon Labs is the B2B systems practice of Beacon Momentum, LLC, run by Bob Burr. Bob runs a home lab with a single human and lots of automation, to teach people that this is the future of liberating, not oppressing or depriving humans. Organizations send Bob a question in writing. He reviews it on his own equipment with local AI models, writes down what he finds, and says what he would do first. All work is delivered in writing, with no sales calls.
+
+Beacon Labs serves organizations (founders, small teams, and nonprofits). Beacon Momentum (https://beaconmomentum.com) is the parent company and serves individuals through The Watch membership. Nothing is charged, and no work starts, until the client gives a clear yes.
+
+## Ways to work with Bob
+
+- [Signal Check](https://beaconlabs.ai/signal-check): Free. Send your website and the one question on your mind. Bob looks at how your organization shows up on your own site, in search, and when someone asks an AI tool who to trust. If he can help, you get a short written snapshot within five business days, with what he checked and when. No credit card.
+- [Full Signal Check](https://beaconlabs.ai/signal-check/full): $49 USD, one time. Automated written PDF audit of your website's public visibility, trust signals, and AI readiness, delivered by email after payment on the Beacon Labs site through Stripe. Credited toward a $297 Working Session booked within 14 days.
+- [Signal Check Working Session](https://beaconlabs.ai/working-session/): $297 USD, one time. Up to seven findings in order of what to fix first, a 30/60/90-day action brief, a 15-minute recorded walkthrough, and one round of written follow-up questions within 14 days. Bob confirms within one business day whether he can help; if he can't, you get a full refund. Delivery is within seven business days. Paid on the Beacon Labs site through Stripe.
+- 90-Day Operator Engagement: $15,000 per 90 days, or $6,000 a month, on founding terms for a January start. For founders, small teams, and nonprofits that need an operator without making a hire. Includes a written review and 90-day plan in week one, hands-on work agreed with the client, a weekly written status brief, written answers within one business day, and a handoff document at the end. Inquiry only, by email to [hello@beaconlabs.ai](mailto:hello@beaconlabs.ai?subject=90-Day%20Operator%20Engagement%20inquiry); Bob replies with a written proposal. Bob takes two engagements at a time. Larger builds are by written proposal.
+
+## About
+
+- [Beacon Labs home](https://beaconlabs.ai/): Overview, the three ways to work with Bob, and what Beacon Labs won't do.
+- [Founder briefing](https://beaconlabs.ai/founder-brief): A short briefing from Bob on making the operating question visible, setting accountable ownership, and choosing the next step on purpose.
+- [Privacy notice](https://beaconlabs.ai/privacy): How Beacon Labs handles Signal Check and contact form submissions.
+
+## Optional
+
+- [PatchPilot](https://beaconlabs.ai/patchpilot): An independent, Beacon-endorsed server-patching product. PatchPilot has its own plans, terms, and data practices.
+- [Beacon Momentum](https://beaconmomentum.com): Parent company site, including The Watch annual membership for individuals.
+- [Digital Grandpa](https://digitalgrandpa.org): Bob Burr's writing and books, published under his pen name.
