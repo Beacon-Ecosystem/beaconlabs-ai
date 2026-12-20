@@ -39,6 +39,7 @@
           pe.mount($(form, "[data-payment-element]"));
           var inputs = contact.querySelectorAll("input,textarea"); for (var k = 0; k < inputs.length; k++) inputs[k].readOnly = true;
           payBox.hidden = false; btn.textContent = "Pay " + money(amount); say("");
+          try { if (window.umami && window.umami.track) window.umami.track("checkout_start", { offer: offer, page: location.pathname, amount: amount, currency: "usd" }); } catch (e) {}
           pe.on("ready", function () { busy = false; btn.disabled = false; });
         })
         .catch(function (e) { busy = false; btn.disabled = false; elements = null; say(e.message, true); });

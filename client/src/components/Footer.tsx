@@ -13,6 +13,7 @@ const footerLinks = [
   { label: "Founder briefing", href: "/founder-brief" },
   { label: "PatchPilot resource", href: "/patchpilot" },
   { label: "Privacy notice", href: "/privacy" },
+  { label: "Free Webinar · Jan 14", href: "https://beaconmomentum.com/home-lab-webinar" },
 ];
 
 const sisterSites = [

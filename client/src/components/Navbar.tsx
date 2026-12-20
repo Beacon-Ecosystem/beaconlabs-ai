@@ -13,6 +13,7 @@ const navLinks = [
   { label: "Work with me", href: "/#work" },
   { label: "Founder Brief", href: "/founder-brief" },
   { label: "PatchPilot", href: "/patchpilot" },
+  { label: "Free Webinar · Jan 14", href: "https://beaconmomentum.com/home-lab-webinar" },
 ];
 
 export default function Navbar() {

@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { ArrowRight, Check, FileText, Lock } from "lucide-react";
@@ -212,6 +213,7 @@ export default function FullSignalCheckCheckout() {
       setAmount(json.amount);
       setClientSecret(json.clientSecret);
       setPublishableKey(json.publishableKey);
+      trackEvent("checkout_start", { offer: "labs-full-signal-check", page: "/signal-check/full", amount: json.amount, currency: "usd" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "The payment could not be started. Nothing was charged.");
     } finally {
