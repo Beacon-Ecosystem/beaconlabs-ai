@@ -1,16 +1,20 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
 import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import SignalCheck from "./pages/SignalCheck";
-import SignalCheckFull from "./pages/SignalCheckFull";
-import SignalCheckFullConfirmation from "./pages/SignalCheckFullConfirmation";
-import Privacy from "./pages/Privacy";
-import FounderBrief from "./pages/FounderBrief";
-import PatchPilotResource from "./pages/PatchPilotResource";
+
+// Other routes load on demand so the homepage bundle does not carry the Signal Check
+// checkout code (Stripe.js preloads itself as soon as it is imported, ~1.3 MB).
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const SignalCheck = lazy(() => import("./pages/SignalCheck"));
+const SignalCheckFull = lazy(() => import("./pages/SignalCheckFull"));
+const SignalCheckFullConfirmation = lazy(() => import("./pages/SignalCheckFullConfirmation"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const FounderBrief = lazy(() => import("./pages/FounderBrief"));
+const PatchPilotResource = lazy(() => import("./pages/PatchPilotResource"));
 
 
 function Router() {
@@ -60,7 +64,9 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <Suspense fallback={<div style={{ minHeight: "100vh" }} aria-busy="true" />}>
+            <Router />
+          </Suspense>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

@@ -4,7 +4,8 @@
  * ecosystem-directory handoff.
  */
 
-const LOGO_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663026807979/PvMfhRKIZBrzDTem.png";
+// Local 160px WebP copy of the lighthouse logo (was a 1920x1920, 2.18 MB PNG on files.manuscdn.com).
+const LOGO_URL = "/brand/beacon-labs-logo-160.webp";
 
 const footerLinks = [
   { label: "Free Signal Check", href: "/signal-check" },
@@ -12,6 +13,14 @@ const footerLinks = [
   { label: "Founder briefing", href: "/founder-brief" },
   { label: "PatchPilot resource", href: "/patchpilot" },
   { label: "Privacy notice", href: "/privacy" },
+];
+
+const sisterSites = [
+  { label: "Beacon Momentum", href: "https://beaconmomentum.com" },
+  { label: "Beacon Trading", href: "https://beacontrading.ai" },
+  { label: "Beacon Community", href: "https://beaconcommunity.net" },
+  { label: "Hollow Threads", href: "https://hollowthreads.store" },
+  { label: "Digital Grandpa", href: "https://digitalgrandpa.org" },
 ];
 
 export default function Footer() {
@@ -42,11 +51,11 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="grid gap-12 mb-12 md:grid-cols-[1.25fr_0.75fr]">
+        <div className="grid gap-12 mb-12 sm:grid-cols-2 md:grid-cols-[1.25fr_0.75fr_0.75fr]">
           {/* Brand */}
           <div>
             <a href="/" className="flex items-center gap-3 mb-4">
-              <img src={LOGO_URL} alt="Beacon Labs" className="h-10 w-auto" />
+              <img src={LOGO_URL} alt="Beacon Labs" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-auto" />
               <div>
                 <span className="font-serif text-lg text-[oklch(0.90_0.005_80)]">
                   Beacon Labs AI
@@ -91,6 +100,26 @@ export default function Footer() {
             <p className="mt-3 max-w-xs text-sm leading-6 text-[oklch(0.55_0.02_185)]">
               Contact Beacon Labs about a B2B systems-engagement conversation.
             </p>
+          </div>
+          {/* Beacon sister sites (same family list as the beacontrading.ai footer) */}
+          <div>
+            <h4 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[oklch(0.75_0.14_85)] mb-4">
+              Continue intentionally
+            </h4>
+            <ul className="space-y-2">
+              {sisterSites.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm hover:text-[oklch(0.85_0.005_80)] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
