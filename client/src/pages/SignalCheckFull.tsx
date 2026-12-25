@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import FullSignalCheckCheckout from "@/components/FullSignalCheckCheckout";
 import { FULL_SIGNAL_CHECK_CREDIT_NOTE, FULL_SIGNAL_CHECK_LABEL, workingSessionHref } from "@/lib/offers";
 import { ArrowRight } from "lucide-react";
+import OfferFacts from "@/components/OfferFacts";
+import { FULL_SIGNAL_CHECK_PLAIN, fullSignalCheckFaqs } from "@/lib/offerFaqs";
 
 export default function SignalCheckFull() {
   return (
@@ -27,6 +29,7 @@ export default function SignalCheckFull() {
             </a>
           </div>
         </div>
+        <OfferFacts plain={FULL_SIGNAL_CHECK_PLAIN} faqs={fullSignalCheckFaqs} />
       </main>
       <Footer />
     </div>

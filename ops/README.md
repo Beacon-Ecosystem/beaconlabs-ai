@@ -4,7 +4,7 @@ The authoritative source repository is deployed to `/var/www/beaconlabs-ai` on t
 
 Before a release, pull the approved GitHub commit on the origin, run `pnpm build`, and restart only the `beaconlabs` process. Verify `/`, `/pricing`, `/services`, `/signal-check`, and the required static bundle at the origin before reporting the release complete.
 
-The canonical virtual-host record is `ops/nginx/beaconlabs-ai.conf`. Its named `@beaconlabs_spa_entry` fallback is required for client-side routes. Do not replace it with a direct `/index.html` fallback without validating every client route, because a prior direct fallback generated an internal redirect cycle and returned a public 500 error for `/pricing`.
+The canonical virtual-host record is `ops/nginx/beaconlabs-ai.conf`. Known pages are prerendered files. Unknown URLs, including `/llms-full.txt`, must return HTTP 404 with `404.html` and `noindex`. Do not restore an `/index.html` SPA fallback: that served the homepage for missing addresses. Retired routes such as `/pricing` stay 301s. A prior direct `/index.html` fallback generated an internal redirect cycle and returned a public 500 error for `/pricing`.
 
 ## Full Signal Check ($49)
 

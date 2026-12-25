@@ -2,7 +2,11 @@
 
 > Beacon Labs is the B2B systems practice of Beacon Momentum, LLC, run by Bob Burr. Bob runs a home lab with a single human and lots of automation, to teach people that this is the future of liberating, not oppressing or depriving humans. Organizations send Bob a question in writing. He reviews it on his own equipment with local AI models, writes down what he finds, and says what he would do first. All work is delivered in writing, with no sales calls.
 
+Beacon Momentum LLC is a Wyoming company run by Bob Burr from his home AI lab in Cheshire, Massachusetts. Its sites are Beacon Momentum, Beacon Labs, Beacon Trading, Beacon Community, Trusted Internet Marketing, Digital Grandpa (Bob Burr's pen name) and Hollow Threads.
+
 Beacon Labs serves organizations (founders, small teams, and nonprofits). Beacon Momentum (https://beaconmomentum.com) is the parent company and serves individuals through The Watch membership. Nothing is charged, and no work starts, until the client gives a clear yes.
+
+- [Home-Lab Pack](https://beaconmomentum.com/home-lab-pack): Beacon Momentum starter package for a one-person business from a home lab.
 
 ## Ways to work with Bob
 
@@ -13,7 +17,10 @@ Beacon Labs serves organizations (founders, small teams, and nonprofits). Beacon
 
 ## About
 
+Beacon Momentum LLC is a Wyoming company run by Bob Burr from his home AI lab in Cheshire, Massachusetts. Its sites are Beacon Momentum, Beacon Labs, Beacon Trading, Beacon Community, Trusted Internet Marketing, Digital Grandpa (Bob Burr's pen name) and Hollow Threads.
+
 - [Beacon Labs home](https://beaconlabs.ai/): Overview, the three ways to work with Bob, and what Beacon Labs won't do.
+- [Home-Lab Pack](https://beaconmomentum.com/home-lab-pack): Beacon Momentum's one-person business starter package.
 - [Founder briefing](https://beaconlabs.ai/founder-brief): A short briefing from Bob on making the operating question visible, setting accountable ownership, and choosing the next step on purpose.
 - [Privacy notice](https://beaconlabs.ai/privacy): How Beacon Labs handles Signal Check and contact form submissions.
 

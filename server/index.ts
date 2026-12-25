@@ -442,11 +442,36 @@ async function startServer() {
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
 
+  const retiredRedirects: Record<string, string> = {
+    "/pricing": "/",
+    "/services": "/",
+    "/ecommerce": "/signal-check",
+    "/coaches": "/signal-check",
+    "/growth-blueprint": "/signal-check",
+    "/blueprint-thank-you": "/signal-check",
+    "/audit": "/signal-check",
+  };
+  app.get(Object.keys(retiredRedirects), (req, res) => {
+    res.redirect(301, retiredRedirects[req.path] || "/");
+  });
+
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  // Unknown URLs must be a real 404 with noindex. Do not serve the homepage.
+  app.use((req, res) => {
+    if (req.path.startsWith("/api/")) {
+      res.status(404).json({ error: "Not found" });
+      return;
+    }
+    res.status(404);
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Cache-Control", "no-store");
+    const notFoundPage = path.join(staticPath, "404.html");
+    res.sendFile(notFoundPage, (err) => {
+      if (err) {
+        res.status(404).type("html").send("<!doctype html><html><head><meta name=\"robots\" content=\"noindex, nofollow\"><title>Page not found | Beacon Labs</title></head><body><h1>Page not found</h1></body></html>");
+      }
+    });
   });
 
   const port = process.env.PORT || 3000;
