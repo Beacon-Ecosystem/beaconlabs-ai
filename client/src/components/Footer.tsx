@@ -4,6 +4,8 @@
  * ecosystem-directory handoff.
  */
 
+import { BUSINESS_LINE } from "@/lib/businessLine";
+
 // Local 160px WebP copy of the lighthouse logo (was a 1920x1920, 2.18 MB PNG on files.manuscdn.com).
 const LOGO_URL = "/brand/beacon-labs-logo-160.webp";
 
@@ -14,6 +16,7 @@ const footerLinks = [
   { label: "PatchPilot resource", href: "/patchpilot" },
   { label: "Privacy notice", href: "/privacy" },
   { label: "Free Webinar · Jan 14", href: "https://beaconmomentum.com/home-lab-webinar" },
+  { label: "Home-Lab Pack", href: "https://beaconmomentum.com/home-lab-pack" },
 ];
 
 const sisterSites = [
@@ -141,6 +144,10 @@ export default function Footer() {
             Written or approved by Bob Burr, every word. AI tools help with research and production, and where you see Bob on video, it&rsquo;s his own digital avatar speaking words he approved.
           </span>
         </a>
+
+        <p className="mb-8 max-w-3xl text-sm leading-6 text-[oklch(0.62_0.02_240)]">
+          {BUSINESS_LINE}
+        </p>
 
         {/* Bottom bar */}
         <div className="border-t border-[oklch(0.45_0.09_185/0.1)] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -25,7 +25,7 @@ a{color:var(--teal)}header{border-bottom:1px solid var(--line);background:#06101
 .bar{max-width:1080px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
 .bar img{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:5px}
 .bar a{color:#fff;text-decoration:none;font:22px "Instrument Serif",serif}.bar small{display:block;color:var(--teal);font:11px/1 monospace;letter-spacing:.18em;text-transform:uppercase}
-main{max-width:1080px;margin:auto;padding:48px 20px 72px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+main{max-width:1080px;margin:auto;padding:48px 20px 72px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .eyebrow{color:var(--teal);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
 h1{font:clamp(34px,5vw,50px)/1.1 "Instrument Serif",serif;margin:.4em 0 .4em;color:#fff;font-weight:400}
@@ -39,6 +39,8 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid var(--
 button{margin-top:18px;width:100%;padding:15px;border:0;border-radius:8px;background:var(--teal);color:#061019;font:700 17px "DM Sans",sans-serif;cursor:pointer}button[disabled]{opacity:.7;cursor:wait}
 .checkout-status{min-height:1.4em;margin:12px 0 0;font-size:15px;color:var(--soft)}.checkout-status[data-state=error]{color:#ff9c9c}
 .btn{display:inline-block;margin-top:10px;padding:13px 20px;border-radius:8px;background:var(--teal);color:#061019;font-weight:700;text-decoration:none}
+.plain,.faq{margin-top:36px}.plain h2,.faq h2{font:28px/1.2 "Instrument Serif",serif;color:#fff;font-weight:400;margin:0 0 12px}
+.faq dt{font-weight:700;margin:16px 0 6px}.faq dd{margin:0;color:var(--soft)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer div{max-width:1080px;margin:auto;padding:22px 20px}
 </style>
 <script type="application/ld+json">
@@ -79,6 +81,19 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer 
         "url": "https://beaconlabs.ai/working-session/",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://beaconlabs.ai/working-session/#faq",
+      "url": "https://beaconlabs.ai/working-session/",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is the Working Session?", "acceptedAnswer": {"@type": "Answer", "text": "A written review: up to seven findings in order of what to fix first, a 30/60/90-day action brief, a 15-minute recorded walkthrough, and one round of written follow-up questions within 14 days."}},
+        {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$297 one time, paid on this site through Stripe."}},
+        {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Founders, small teams, and nonprofits that want the full picture and a plan they can act on."}},
+        {"@type": "Question", "name": "When does the work happen?", "acceptedAnswer": {"@type": "Answer", "text": "I confirm within one business day whether I can help. Delivery is within seven business days. Follow-up questions are within 14 days."}},
+        {"@type": "Question", "name": "Is there a refund?", "acceptedAnswer": {"@type": "Answer", "text": "If I can't help, you get a full refund."}},
+        {"@type": "Question", "name": "Who runs it?", "acceptedAnswer": {"@type": "Answer", "text": "I do. Bob Burr, from Beacon Labs. Every brief is reviewed by me personally. All in writing, no calls."}}
+      ]
     }
   ]
 }
@@ -114,7 +129,29 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer 
     <p role="status" aria-live="polite" class="checkout-status" data-status></p>
   </form>
 </section>
-</div></main>
-<footer><div><a class="no-ai-slop" href="https://beaconmomentum.com/about#how-i-use-ai" aria-label="No AI slop. Written or approved by Bob Burr, every word. Read how I use AI." style="display:flex;align-items:center;gap:14px;margin:0 0 14px;text-decoration:none;color:inherit;flex-wrap:wrap"><img src="/no-ai-slop-badge.svg" alt="No AI slop: red prohibition circle over the words &quot;AI slop&quot;. Our content is written or approved by Bob Burr." width="60" height="60" style="width:60px;height:60px;flex:0 0 60px"><span style="flex:1 1 240px;line-height:1.5">Written or approved by Bob Burr, every word. AI tools help with research and production, and where you see Bob on video, it&rsquo;s his own digital avatar speaking words he approved.</span></a>Beacon Labs is part of Beacon Momentum, LLC · <a href="/">beaconlabs.ai</a> · Questions: <a href="mailto:hello@beaconlabs.ai">hello@beaconlabs.ai</a><p class="sister-sites" style="margin:12px 0 0;line-height:1.8">Continue intentionally: <a href="https://beaconmomentum.com">Beacon Momentum</a> · <a href="https://beacontrading.ai">Beacon Trading</a> · <a href="https://beaconcommunity.net">Beacon Community</a> · <a href="https://hollowthreads.store">Hollow Threads</a> · <a href="https://digitalgrandpa.org">Digital Grandpa</a></p></div></footer>
+</div>
+  <div class="plain">
+    <h2>Plain answer</h2>
+    <p>The Signal Check Working Session is a written review and a plan you can act on. It is $297 one time. It is for founders, small teams, and nonprofits that want the full picture. I confirm within one business day whether I can help. If I can't, you get a full refund. Delivery is within seven business days. I, Bob Burr, run it. All in writing, no calls.</p>
+  </div>
+  <div class="faq">
+    <h2>Questions people ask</h2>
+    <dl>
+      <dt>What is the Working Session?</dt>
+      <dd>A written review: up to seven findings in order of what to fix first, a 30/60/90-day action brief, a 15-minute recorded walkthrough, and one round of written follow-up questions within 14 days.</dd>
+      <dt>What does it cost?</dt>
+      <dd>$297 one time, paid on this site through Stripe.</dd>
+      <dt>Who is it for?</dt>
+      <dd>Founders, small teams, and nonprofits that want the full picture and a plan they can act on.</dd>
+      <dt>When does the work happen?</dt>
+      <dd>I confirm within one business day whether I can help. Delivery is within seven business days. Follow-up questions are within 14 days.</dd>
+      <dt>Is there a refund?</dt>
+      <dd>If I can't help, you get a full refund.</dd>
+      <dt>Who runs it?</dt>
+      <dd>I do. Bob Burr, from Beacon Labs. Every brief is reviewed by me personally. All in writing, no calls.</dd>
+    </dl>
+  </div>
+</main>
+<footer><div><a class="no-ai-slop" href="https://beaconmomentum.com/about#how-i-use-ai" aria-label="No AI slop. Written or approved by Bob Burr, every word. Read how I use AI." style="display:flex;align-items:center;gap:14px;margin:0 0 14px;text-decoration:none;color:inherit;flex-wrap:wrap"><img src="/no-ai-slop-badge.svg" alt="No AI slop: red prohibition circle over the words &quot;AI slop&quot;. Our content is written or approved by Bob Burr." width="60" height="60" style="width:60px;height:60px;flex:0 0 60px"><span style="flex:1 1 240px;line-height:1.5">Written or approved by Bob Burr, every word. AI tools help with research and production, and where you see Bob on video, it&rsquo;s his own digital avatar speaking words he approved.</span></a>Beacon Labs is part of Beacon Momentum, LLC · <a href="/">beaconlabs.ai</a> · Questions: <a href="mailto:hello@beaconlabs.ai">hello@beaconlabs.ai</a> · <a href="https://beaconmomentum.com/home-lab-pack">Home-Lab Pack</a><p class="sister-sites" style="margin:12px 0 0;line-height:1.8">Continue intentionally: <a href="https://beaconmomentum.com">Beacon Momentum</a> · <a href="https://beacontrading.ai">Beacon Trading</a> · <a href="https://beaconcommunity.net">Beacon Community</a> · <a href="https://hollowthreads.store">Hollow Threads</a> · <a href="https://digitalgrandpa.org">Digital Grandpa</a></p><p style="margin:12px 0 0;line-height:1.6">Beacon Momentum LLC is a Wyoming company run by Bob Burr from his home AI lab in Cheshire, Massachusetts. Its sites are Beacon Momentum, Beacon Labs, Beacon Trading, Beacon Community, Trusted Internet Marketing, Digital Grandpa (Bob Burr's pen name) and Hollow Threads.</p></div></footer>
 </body>
 </html>

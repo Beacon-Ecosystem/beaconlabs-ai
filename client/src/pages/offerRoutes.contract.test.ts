@@ -49,4 +49,56 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
     expect(flow).toContain('offer: FULL_SIGNAL_OFFER');
     expect(src("ops/nginx/beaconlabs-ai.conf")).toMatch(/location = \/api\/generate-report-page \{\s*return 410;/);
   });
+
+  it("prerenders the headlines and copy visitors actually see", () => {
+    const prerender = src("scripts/prerender-routes.mjs");
+    const home = src("client/src/pages/Home.tsx");
+    const sc = src("client/src/pages/SignalCheck.tsx");
+    const full = src("client/src/pages/SignalCheckFull.tsx");
+    expect(home).toContain("Find the signal.");
+    expect(home).toContain("Choose the next move.");
+    expect(prerender).toContain("Find the signal. Choose the next move.");
+    expect(prerender).toContain("I run Beacon Labs myself, from a private AI lab in my home.");
+    expect(prerender).not.toContain("Bob Burr, operator for organizations in transition.</h1>");
+    expect(sc).toContain("Start with the question.");
+    expect(prerender).toContain("Start with the question. Choose the next step on purpose.");
+    expect(prerender).not.toContain("Signal Check: A Free Written Look at Your Business");
+    expect(full).toContain("Full Signal Check. {FULL_SIGNAL_CHECK_LABEL}.");
+    expect(prerender).toContain("Full Signal Check. $49.");
+  });
+
+  it("returns a real 404 with noindex for unknown URLs", () => {
+    const server = src("server/index.ts");
+    const nginx = src("ops/nginx/beaconlabs-ai.conf");
+    const notFound = src("client/public/404.html");
+    expect(server).not.toContain('res.sendFile(path.join(staticPath, "index.html"))');
+    expect(server).toContain("Unknown URLs must be a real 404");
+    expect(server).toContain("404.html");
+    expect(server).toContain("X-Robots-Tag");
+    expect(nginx).toContain("try_files $uri $uri/ =404;");
+    expect(nginx).toContain("error_page 404 /404.html;");
+    expect(nginx).not.toContain("@beaconlabs_spa_entry");
+    expect(notFound).toContain('content="noindex, nofollow"');
+    expect(notFound).toContain("Page not found");
+  });
+
+  it("adds the approved business line, Home-Lab Pack footer link, and money-page FAQs", () => {
+    const line =
+      "Beacon Momentum LLC is a Wyoming company run by Bob Burr from his home AI lab in Cheshire, Massachusetts. Its sites are Beacon Momentum, Beacon Labs, Beacon Trading, Beacon Community, Trusted Internet Marketing, Digital Grandpa (Bob Burr's pen name) and Hollow Threads.";
+    expect(src("client/src/lib/businessLine.ts")).toContain(line);
+    expect(src("client/src/components/Footer.tsx")).toContain("https://beaconmomentum.com/home-lab-pack");
+    expect(src("client/src/components/Footer.tsx")).toContain("BUSINESS_LINE");
+    expect(src("client/public/llms.txt")).toContain(line);
+    expect(src("client/public/working-session/index.html")).toContain(line);
+    expect(src("scripts/prerender-routes.mjs")).toContain(line);
+    expect(src("client/src/pages/SignalCheck.tsx")).toContain("OfferFacts");
+    expect(src("client/src/pages/SignalCheckFull.tsx")).toContain("OfferFacts");
+    expect(src("client/public/working-session/index.html")).toContain("Plain answer");
+    expect(src("client/src/lib/offerFaqs.ts")).toContain("$49 one time");
+    expect(src("client/src/lib/offerFaqs.ts")).toContain("$297 one time");
+    const all = src("client/src/pages/Home.tsx") + src("client/src/components/Footer.tsx") + src("client/public/llms.txt");
+    for (const banned of ["medically retired", "semi-retired", "Sandy"]) {
+      expect(all).not.toContain(banned);
+    }
+  });
 });

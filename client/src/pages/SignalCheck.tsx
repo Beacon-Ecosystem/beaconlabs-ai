@@ -22,6 +22,8 @@ import Footer from "@/components/Footer";
 import FullSignalCheckCheckout from "@/components/FullSignalCheckCheckout";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FULL_SIGNAL_CHECK_CREDIT_NOTE, FULL_SIGNAL_CHECK_LABEL, isBlackFriday, workingSessionHref } from "@/lib/offers";
+import OfferFacts from "@/components/OfferFacts";
+import { SIGNAL_CHECK_PLAIN, signalCheckFaqs } from "@/lib/offerFaqs";
 
 const benefits = [
   {
@@ -365,6 +367,8 @@ export default function SignalCheck() {
           </div>
         </div>
       </section>
+
+      <OfferFacts plain={SIGNAL_CHECK_PLAIN} faqs={signalCheckFaqs} />
 
       <section id="full-signal-check" className="px-6 pb-8">
         <div className="max-w-2xl mx-auto">
