@@ -161,7 +161,7 @@ export function parseHtmlPage(html: string, requestedUrl: string, finalUrl: stri
     h1: heads("h1", 4), h2: heads("h2", 8), jsonLdTypes,
     images: imgs.length,
     imagesMissingAlt: imgs.filter((t) => !/\balt\s*=\s*["'][^"']+["']/i.test(t)).length,
-    hasContactLink: /href\s*=\s*["'](?:tel|mailto):/i.test(html),
+    hasContactLink: /href\s*=\s*["'](?:tel|mailto):/i.test(html) || /\/cdn-cgi\/l\/email-protection#[0-9a-f]+/i.test(html) || /\bdata-cfemail\s*=/i.test(html),
     ctaPhrases, socialLinks: social,
     wordCount: text ? text.split(" ").filter(Boolean).length : 0,
     jsShell: text.length < 200 && /<div\b[^>]*id\s*=\s*["'](?:root|app|__next)["']/i.test(html),
@@ -197,6 +197,7 @@ export function discoverKeyPages(html: string, baseUrl: string, limit = 4): { ur
     try { abs = new URL(href, base); } catch { continue; }
     if (!/^https?:$/.test(abs.protocol)) continue;
     if (abs.hostname.replace(/^www\./, "") !== host) continue;
+    if (abs.pathname.startsWith("/cdn-cgi/")) continue;
     if (/\.(pdf|jpg|jpeg|png|gif|webp|svg|zip|css|js|mp4|xml)$/i.test(abs.pathname)) continue;
     abs.hash = "";
     const normalized = abs.toString();

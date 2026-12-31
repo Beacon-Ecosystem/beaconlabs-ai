@@ -4,6 +4,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { processSignalCheck, signalCheckIpHash, signalCheckRateLimited } from "./signalCheckReply";
 import { mountFullSignalRoutes } from "./fullSignalCheck/routes";
+import { queueFreeSignalCheck, startFreeSignalCheckRecovery, checkOverdueFreeSignalChecks } from "./signalCheckQueue";
+import { startSignalAlerts } from "./signalCheckAlerts";
 import { handleFullSignalWebhook } from "./fullSignalCheck/stripeFlow";
 import { mountLabsAwareWebhook, mountLabsOfferRoutes } from "./labsOffers";
 
@@ -367,16 +369,22 @@ async function startServer() {
       }
 
       const consentRecordedAt = new Date().toISOString();
+      // Restored Phoenix behaviour: CRM record + an instant first read (or a plain acknowledgment) to the requester.
+      // Saved to a durable queue before the internal notice, then runs in the background so the visitor's page answers immediately.
+      const replyContext = { ipHash, userAgent: String(req.headers["user-agent"] || "").slice(0, 300), source: "beaconlabs.ai/signal-check" };
+      try {
+        queueFreeSignalCheck(submission, replyContext);
+      } catch (e) {
+        console.error("[SignalCheck] could not queue reply; sending directly:", e instanceof Error ? e.message : "unknown");
+        void processSignalCheck(submission, replyContext)
+          .catch((err) => console.error("[SignalCheck] background reply failed:", err instanceof Error ? err.message : "unknown"));
+      }
       await recordLabsIntake("Free Signal Check request", {
         ...submission,
         consentRecordedAt,
         source: "beaconlabs.ai/signal-check",
       });
 
-      // Restored Phoenix behaviour: CRM record + an instant first read (or a plain acknowledgment) to the requester.
-      // Runs in the background so the visitor's page answers immediately; it never throws and always logs.
-      void processSignalCheck(submission, { ipHash, userAgent: String(req.headers["user-agent"] || "").slice(0, 300), source: "beaconlabs.ai/signal-check" })
-        .catch((e) => console.error("[SignalCheck] background reply failed:", e instanceof Error ? e.message : "unknown"));
       res.status(201).json({ success: true, status: "requested" });
     } catch (err) {
       console.error("Signal Check intake error:", err);
@@ -480,6 +488,10 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    if (process.env.NODE_ENV === "production" && process.env.SIGNAL_CHECK_MONITOR_DISABLED !== "1") {
+      startSignalAlerts([checkOverdueFreeSignalChecks]);
+      startFreeSignalCheckRecovery();
+    }
   });
 }
 
