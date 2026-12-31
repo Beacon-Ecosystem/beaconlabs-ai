@@ -1,7 +1,7 @@
 /*
  * Signal Check Landing Page
  * Consent-based request form for the free Signal Check report.
- * Free written snapshot within 5 business days. The paid Working Session is a
+ * Free written snapshot within 1 business day. The paid Working Session is a
  * separate door (see client/src/lib/offers.ts).
  */
 import { motion, useInView } from "framer-motion";
@@ -36,7 +36,7 @@ const benefits = [
     icon: Search,
     title: "A short written snapshot",
     description:
-      "If I can help, you get a written snapshot within five business days: what I saw, when I looked, and how I checked.",
+      "If I can help, you get a written snapshot within one business day: what I saw, when I looked, and how I checked.",
   },
   {
     icon: BarChart3,
@@ -74,7 +74,7 @@ const processSteps = [
     step: "03",
     title: "Get your written snapshot",
     description:
-      "Within five business days you get what I found, in writing, with what I checked and when.",
+      "Within one business day you get what I found, in writing, with what I checked and when.",
   },
   {
     step: "04",
@@ -559,7 +559,8 @@ export default function SignalCheck() {
             </button>
 
             <p className="text-center text-gray-500 text-xs">
-              Free. No credit card. A short first read usually arrives within a few minutes. The full written Signal Check follows.
+              Free. No credit card. After you submit, a short first read of your site is on its way
+              to your inbox, usually within a few minutes. If you want the complete report, get the <a href="/signal-check/full" className="text-[#00d4ff] underline">$49 Full Signal Check</a>, delivered within one business day.
             </p>
           </form>
         </motion.div>

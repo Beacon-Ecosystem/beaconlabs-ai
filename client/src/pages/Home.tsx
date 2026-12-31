@@ -45,7 +45,7 @@ export default function Home() {
       price: "Free",
       copy: "Send me your website and the one question on your mind. I'll look at how your organization shows up today: on your own site, in search, and when someone asks an AI tool who to trust.",
       gets: [
-        "A short written snapshot within five business days",
+        "A short written snapshot within one business day",
         "What I checked and when",
         "My honest read on what to look at first",
       ],

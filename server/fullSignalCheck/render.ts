@@ -7,6 +7,7 @@ import { assessPublicUrl } from "../signalCheckReply";
 import { pdfServiceTimeoutMs, pdfServiceUrl } from "./config";
 import { reportToLines, wrapWords, type FullReport } from "./report";
 import { renderReportHtml } from "./renderHtml";
+import { captureRenderedHomepage } from "./screenshot";
 
 export { renderReportHtml } from "./renderHtml";
 
@@ -50,24 +51,12 @@ async function runBrowser(dir: string, args: string[], timeout: number) {
 export async function captureHomepageScreenshot(website: string): Promise<string | null> {
   const assessed = assessPublicUrl(website);
   if (!assessed.ok) return null;
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "beacon-shot-"));
-  const png = path.join(dir, "home.png");
   try {
-    const ran = await runBrowser(dir, [
-      "--window-size=1280,900",
-      "--virtual-time-budget=6000",
-      "--run-all-compositor-stages-before-draw",
-      `--screenshot=${png}`,
-      assessed.url.toString(),
-    ], 20_000);
-    if (!ran) return null;
-    const buf = await fs.readFile(png);
-    if (buf.length < 1_000) return null;
-    return `data:image/png;base64,${buf.toString("base64")}`;
+    const bin = await findBrowserBinary();
+    if (!bin) return null;
+    return await captureRenderedHomepage(bin, assessed.url.toString(), (url) => assessPublicUrl(url).ok);
   } catch {
     return null;
-  } finally {
-    await fs.rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
 }
 

@@ -1,7 +1,7 @@
 export type OfferFaqItem = { question: string; answer: string };
 
 export const SIGNAL_CHECK_PLAIN =
-  "The free Signal Check is a written first look at how your organization shows up on your own site, in search, and when someone asks an AI tool who to trust. You send your website and the one question on your mind. If I can help, you get a short written snapshot within five business days. It is free, with no credit card. It is for founders, small teams, and nonprofits. Nothing is charged. I, Bob Burr, run it myself from Beacon Labs.";
+  "The free Signal Check is a written first look at how your organization shows up on your own site, in search, and when someone asks an AI tool who to trust. You send your website and the one question on your mind. If I can help, you get a short written snapshot within one business day. It is free, with no credit card. It is for founders, small teams, and nonprofits. Nothing is charged. I, Bob Burr, run it myself from Beacon Labs.";
 
 export const FULL_SIGNAL_CHECK_PLAIN =
   "The Full Signal Check is an automated multi-page PDF audit of your public website: visibility, trust signals, crawler access, and AI readiness. It is $49 one time, paid on this site through Stripe. It is for organizations that want the written PDF report. After payment, the report is emailed within one business day with a private PDF link. The $49 is credited toward a $297 Working Session booked within 14 days. Bob Burr runs Beacon Labs; the report itself is prepared automatically.";
@@ -26,7 +26,7 @@ export const signalCheckFaqs: OfferFaqItem[] = [
   {
     question: "When do I hear back?",
     answer:
-      "A short first read usually arrives within a few minutes. If I can help, the fuller written snapshot follows within five business days.",
+      "A short first read usually arrives within a few minutes. If I can help, the fuller written snapshot follows within one business day.",
   },
   {
     question: "Is there a refund?",
