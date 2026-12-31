@@ -7,7 +7,7 @@ const src = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
   it("redirects the retired catalog and funnel routes", () => {
     const app = src("client/src/App.tsx");
-    for (const route of ["/pricing", "/services", "/ecommerce", "/coaches", "/growth-blueprint", "/blueprint-thank-you"]) {
+    for (const route of ["/pricing", "/services", "/ecommerce", "/coaches"]) {
       expect(app).toMatch(new RegExp(`path=\\{"${route}"\\}>\\s*<Redirect`));
     }
     for (const f of ["PricingPage", "GrowthBlueprint", "BlueprintThankYou", "Ecommerce", "Coaches", "Services"]) {
@@ -39,7 +39,9 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
   it("retires the Blueprint checkout and audit API", () => {
     const server = src("server/index.ts");
     expect(server).toContain('app.all(["/api/blueprint/*", "/api/audit"]');
-    expect(server).toContain("mountFullSignalWebhook");
+    expect(server).toContain("mountLabsAwareWebhook");
+    // BO-101 (Dec 31, 2026): /growth-blueprint is back, with its own on-site checkout; the old /api/blueprint/* stays retired.
+    expect(src("client/src/App.tsx")).not.toContain('path={"/growth-blueprint"}');
     expect(server).not.toContain("/api/blueprint/checkout");
     const flow = src("server/fullSignalCheck/stripeFlow.ts");
     const price = src("server/fullSignalCheck/config.ts");

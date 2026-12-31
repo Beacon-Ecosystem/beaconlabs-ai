@@ -5,10 +5,10 @@
  * Prices and links live in client/src/lib/offers.ts.
  */
 import { motion } from "framer-motion";
-import { ArrowUpRight, Compass, FileSearch, SearchCheck, Workflow } from "lucide-react";
+import { ArrowUpRight, Compass, FileSearch, Map, SearchCheck, Workflow, Wrench, Server, PenLine } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { isBlackFriday, mailto, whatHappensNext, wontDo, workingSessionHref, CONTACT_EMAIL } from "@/lib/offers";
+import { isBlackFriday, mailto, whatHappensNext, wontDo, workingSessionHref, CONTACT_EMAIL, FULL_SIGNAL_CHECK_HREF, FULL_SIGNAL_CHECK_LABEL } from "@/lib/offers";
 
 function SectionLabel({ children }: { children: string }) {
   return (
@@ -32,6 +32,7 @@ type Door = {
   href: string;
   external?: boolean;
   featured?: boolean;
+  secondary?: { text: string; href: string };
 };
 
 export default function Home() {
@@ -39,8 +40,8 @@ export default function Home() {
   const doors: Door[] = [
     {
       icon: SearchCheck,
-      label: "Start here",
-      title: "Signal Check",
+      label: "Start here · free preview",
+      title: "Signal Check Preview",
       price: "Free",
       copy: "Send me your website and the one question on your mind. I'll look at how your organization shows up today: on your own site, in search, and when someone asks an AI tool who to trust.",
       gets: [
@@ -52,6 +53,24 @@ export default function Home() {
       action: "Request a Signal Check",
       href: "/signal-check",
       featured: true,
+      secondary: { text: "Or get the $49 Full Signal Check", href: FULL_SIGNAL_CHECK_HREF },
+    },
+    {
+      icon: SearchCheck,
+      label: "The paid entry · automated PDF",
+      title: "Full Signal Check",
+      price: FULL_SIGNAL_CHECK_LABEL,
+      priceNote: "One time. Credited toward a $297 Working Session booked within 14 days.",
+      copy: "The free preview is a short first read. The Full Signal Check is the full automated report on your public website.",
+      gets: [
+        "Multi-page site and technical audit",
+        "AI and search readability, including structured data",
+        "Trust, authority, and conversion checks",
+        "A prioritized 30/60/90-day action plan",
+      ],
+      how: "You pay on this site through Stripe, and the report is emailed to you with a private PDF link. The report is prepared automatically.",
+      action: "Get the $49 Full Signal Check",
+      href: FULL_SIGNAL_CHECK_HREF,
     },
     {
       icon: FileSearch,
@@ -70,6 +89,75 @@ export default function Home() {
       action: "Book a Working Session",
       href: workingSessionHref(),
       external: true,
+    },
+    {
+      icon: Map,
+      label: "The written plan",
+      title: "Growth Blueprint",
+      price: "$997",
+      priceNote: "One time. Credited in full toward any later engagement.",
+      copy: "The Signal Check shows the data. The Growth Blueprint turns it into a custom, written plan built for your business.",
+      gets: [
+        "A 1-on-1 review of every Signal Check finding",
+        "A custom growth roadmap",
+        "A competitive deep-dive",
+        "An AI-search implementation plan",
+        "A 90-day action plan",
+      ],
+      how: "Delivered in writing, with a recorded walkthrough. All in writing, no calls.",
+      action: "Get the Growth Blueprint",
+      href: "/growth-blueprint/",
+    },
+    {
+      icon: Wrench,
+      label: "Fixes, done for you",
+      title: "Get Found Fix-It",
+      price: "$1,497",
+      priceNote: "One time.",
+      copy: "I fix your business's AI visibility and local search for you, so you're easier to find.",
+      gets: [
+        "Google Business Profile cleanup, page titles and descriptions, and structured data",
+        "Consistent name, address and phone across your listings",
+        "FAQ and service pages written so AI tools can read them",
+        "A written before-and-after record of what changed and when",
+      ],
+      how: "Delivery is within 10 business days, all in writing, with a short recorded walkthrough. I don't promise rankings.",
+      action: "Get the Fix-It",
+      href: "/get-found-fix-it/",
+    },
+    {
+      icon: Server,
+      label: "Done for you · no membership required",
+      title: "Private AI Setup for Business",
+      price: "From $4,997",
+      priceNote: "One time. Hardware is bought by you.",
+      copy: "I set up AI on equipment your business owns, build two or three of your real workflows, and hand you a written runbook your staff can follow.",
+      gets: [
+        "A hardware plan and local model install on equipment your business owns",
+        "Two or three business workflows, such as intake summaries, donor letters or quote drafts",
+        "Staff-safe settings, backups, and a written runbook your staff can follow",
+        "A recorded handoff and 30 days of written support",
+      ],
+      how: "Send a written scoping request. I reply with a written scope and exact price before any payment. About 3 to 4 weeks.",
+      action: "Request a written scope",
+      href: "/private-ai-setup/",
+    },
+    {
+      icon: PenLine,
+      label: "Ongoing help, in writing",
+      title: "Written Operator Retainer",
+      price: "$1,500",
+      priceNote: "A month. Three-month minimum, then month to month.",
+      copy: "For businesses that finished a Fix-It, a setup, a Blueprint or a Working Session and want someone to keep it working and improving.",
+      gets: [
+        "A monthly written review of your site, search and AI visibility",
+        "A set amount of fixes or updates each month",
+        "Written answers within one business day",
+        "A quarterly re-check",
+      ],
+      how: "Each month is paid in full; this is not financing. All in writing, no standing calls.",
+      action: "Start the retainer",
+      href: "/operator-retainer/",
     },
     {
       icon: Workflow,
@@ -114,7 +202,7 @@ export default function Home() {
                   Send me your question <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <a href="#work" className="inline-flex min-h-13 items-center justify-center gap-3 border border-[oklch(0.35_0.07_185/0.3)] px-7 py-4 font-mono text-xs font-medium tracking-[0.15em] text-[oklch(0.30_0.04_240)] uppercase transition-colors duration-200 hover:border-[oklch(0.75_0.14_85)] hover:bg-[oklch(0.75_0.14_85/0.08)]">
-                  See the three ways to work with me
+                  See the ways to work with me
                 </a>
               </div>
               <p className="mt-5 max-w-xl text-sm leading-6 text-[oklch(0.43_0.03_240)]">
@@ -146,14 +234,14 @@ export default function Home() {
           <div className="relative container">
             <div className="grid gap-10 border-b border-[oklch(0.35_0.07_185/0.2)] pb-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
               <div>
-                <SectionLabel>Three ways to work with me</SectionLabel>
-                <p className="max-w-sm text-[0.98rem] leading-7 text-[oklch(0.38_0.03_240)]">Each one is delivered in writing. Start with whichever fits. If you're not sure, start with the free Signal Check.</p>
+                <SectionLabel>Ways to work with me</SectionLabel>
+                <p className="max-w-sm text-[0.98rem] leading-7 text-[oklch(0.38_0.03_240)]">Each one is delivered in writing. Start with whichever fits. If you're not sure, start with the free Signal Check preview, then the $49 Full Signal Check.</p>
               </div>
               <h2 className="max-w-4xl font-serif text-[clamp(2.8rem,5vw,5.25rem)] leading-[0.94] tracking-[-0.045em] text-[oklch(0.16_0.03_240)]">
                 Fewer doors. <span className="text-[oklch(0.40_0.08_185)]">Clear next steps.</span>
               </h2>
             </div>
-            <div className="mt-14 grid gap-px bg-[oklch(0.35_0.07_185/0.2)] lg:grid-cols-3">
+            <div className="mt-14 grid gap-px bg-[oklch(0.35_0.07_185/0.2)] md:grid-cols-2 lg:grid-cols-4">
               {doors.map((door) => (
                 <article key={door.title} className={`flex flex-col p-7 md:p-8 ${door.featured ? "bg-[oklch(0.40_0.08_185)] text-[oklch(0.98_0.003_80)]" : "bg-[oklch(0.98_0.004_80)] text-[oklch(0.16_0.03_240)]"}`}>
                   <door.icon className={`size-6 ${door.featured ? "text-[oklch(0.82_0.105_85)]" : "text-[oklch(0.45_0.09_185)]"}`} strokeWidth={1.3} />
@@ -172,6 +260,11 @@ export default function Home() {
                     <a href={door.href} className={`inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 font-mono text-xs font-medium tracking-[0.14em] uppercase transition-colors duration-200 ${door.featured ? "bg-[oklch(0.98_0.003_80)] text-[oklch(0.30_0.06_185)] hover:bg-[oklch(0.92_0.02_85)]" : "border border-[oklch(0.35_0.07_185/0.34)] text-[oklch(0.30_0.04_240)] hover:border-[oklch(0.75_0.14_85)] hover:bg-[oklch(0.75_0.14_85/0.08)]"}`}>
                       {door.action} <ArrowUpRight className="size-4" />
                     </a>
+                    {door.secondary && (
+                      <a href={door.secondary.href} className={"mt-4 block text-sm underline underline-offset-4 " + (door.featured ? "text-[oklch(0.94_0.01_185)]" : "text-[oklch(0.30_0.04_240)]")}>
+                        {door.secondary.text}
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}

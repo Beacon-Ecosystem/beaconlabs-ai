@@ -10,6 +10,7 @@ import { useLocation } from "wouter";
 
 const navLinks = [
   { label: "Signal Check", href: "/signal-check" },
+  { label: "Full Signal Check · $49", href: "/signal-check/full" },
   { label: "Work with me", href: "/#work" },
   { label: "Founder Brief", href: "/founder-brief" },
   { label: "PatchPilot", href: "/patchpilot" },

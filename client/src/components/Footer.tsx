@@ -10,7 +10,10 @@ import { BUSINESS_LINE } from "@/lib/businessLine";
 const LOGO_URL = "/brand/beacon-labs-logo-160.webp";
 
 const footerLinks = [
-  { label: "Free Signal Check", href: "/signal-check" },
+  { label: "Free Signal Check preview", href: "/signal-check" },
+  { label: "Full Signal Check ($49)", href: "/signal-check/full" },
+  { label: "Working Session ($297)", href: "/working-session/" },
+  { label: "Growth Blueprint ($997)", href: "/growth-blueprint/" },
   { label: "Work with me", href: "/#work" },
   { label: "Founder briefing", href: "/founder-brief" },
   { label: "PatchPilot resource", href: "/patchpilot" },

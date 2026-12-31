@@ -203,6 +203,11 @@ export default function SignalCheck() {
             <p className="text-gray-500 text-sm">
               Nothing is charged and nothing starts unless you choose it. — Bob
             </p>
+            <p className="mt-8">
+              <a href="/signal-check/full" className="inline-flex items-center gap-2 px-6 py-3 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors">
+                Want the full report? Get the $49 Full Signal Check
+              </a>
+            </p>
           </motion.div>
         </div>
         <Footer />
@@ -317,7 +322,7 @@ export default function SignalCheck() {
           <div className="grid lg:grid-cols-3 gap-6">
             <article className="rounded-xl border border-white/10 bg-white/5 p-6 flex flex-col">
               <p className="text-sm font-medium uppercase tracking-widest text-gray-400">No card</p>
-              <h3 className="mt-3 text-2xl font-bold">Free first read</h3>
+              <h3 className="mt-3 text-2xl font-bold">Free preview</h3>
               <p className="mt-2 text-xl">$0</p>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-gray-300 text-sm flex-1">
                 <li>A short written snapshot, usually in your inbox within a few minutes</li>
