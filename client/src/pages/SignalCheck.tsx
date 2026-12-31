@@ -197,7 +197,7 @@ export default function SignalCheck() {
             <h1 className="text-3xl font-bold mb-4">Signal Check Request Received</h1>
             <p className="text-gray-400 text-lg mb-6">
               Thank you. I've got it. A short first read of your site is on its way to your
-              inbox, usually within a few minutes. The full written Signal Check follows. If
+              inbox, usually within a few minutes. If you want the complete report, get the <a href="/signal-check/full" className="text-[#00d4ff] underline">$49 Full Signal Check</a>, delivered within one business day. If
               it doesn't arrive, check your spam folder or write to admin@beaconmomentum.com.
             </p>
             <p className="text-gray-500 text-sm">

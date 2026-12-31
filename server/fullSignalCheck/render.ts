@@ -215,8 +215,12 @@ async function pdfFromService(report: FullReport, html: string, fetchImpl: typeo
 }
 
 export async function renderReportPdf(report: FullReport, html: string, opts: { fetchImpl?: typeof fetch; allowBrowser?: boolean } = {}): Promise<{ pdf: Buffer; source: PdfSource }> {
-  const fromService = await pdfFromService(report, html, opts.fetchImpl || fetch);
-  if (fromService) return { pdf: fromService, source: "pdf-service" };
+  // The default local PDF service is a legacy generator that ignores this HTML and writes public files.
+  // Render the current private report directly unless an external service is explicitly enabled.
+  if (opts.fetchImpl || process.env.SIGNAL_CHECK_USE_PDF_SERVICE === "1") {
+    const fromService = await pdfFromService(report, html, opts.fetchImpl || fetch);
+    if (fromService) return { pdf: fromService, source: "pdf-service" };
+  }
   if (opts.allowBrowser !== false) {
     const visual = await renderHtmlWithBrowser(html);
     if (visual) return { pdf: visual, source: "chromium" };

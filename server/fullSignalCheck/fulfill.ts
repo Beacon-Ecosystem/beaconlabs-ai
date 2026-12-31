@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { auditSite, type AuditDeps } from "./audit";
+import { signalAlert } from "../signalCheckAlerts";
 import { deliverEmail, buildFullReportEmail, type OutboundMail, type SendResult } from "./email";
 import { buildDeterministicReport, type FullReport } from "./report";
 import { composeReportHtml, renderReportHtml, renderReportPdf } from "./render";
@@ -59,6 +60,7 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
     if (again?.emailSentAt) return { ok: true, status: 200, duplicate: true, reason: "already_sent" };
     return { ok: false, status: 500, duplicate: false, reason: "in_progress" };
   }
+  let stage: "scan" | "send" = "scan";
   try {
     const fresh = await readOrder(orderId);
     if (!fresh) return { ok: false, status: 404, duplicate: false, reason: "missing_order" };
@@ -78,6 +80,9 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
     } else {
       const now = deps.now || (() => new Date());
       const audit = await auditSite(fresh.website, { fetchPage: deps.fetchPage, now });
+      if (!audit.homepage?.ok) {
+        await signalAlert("full:" + orderId + ":scan", "Beacon Labs Signal Check alert: the website scan failed for paid $49 Full Signal Check order " + orderId + ". The report may be incomplete.");
+      }
       const draft = buildDeterministicReport(audit, {
         name: fresh.name, businessName: fresh.businessName, website: fresh.website, industry: fresh.industry, question: fresh.question,
       }, now().toISOString());
@@ -94,10 +99,12 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
       ollamaError: report.ollamaError,
       pdfSource,
     });
+    stage = "send";
     const mail = buildFullReportEmail(await readOrder(orderId).then((o) => o || fresh), report);
     const send = deps.sendMail ? await deps.sendMail(mail) : await deliverEmail(mail);
     if (!send.ok) {
       await updateOrder(orderId, { status: "paid", fulfillmentError: send.error || "email_failed" });
+      await signalAlert("full:" + orderId + ":send", "Beacon Labs Signal Check alert: sending the paid $49 Full Signal Check email failed for order " + orderId + ".");
       return { ok: false, status: 500, duplicate: false, reason: "email_failed" };
     }
     const marker = await markSent(fresh.paymentIntentId, send.messageId);
@@ -111,6 +118,9 @@ export async function fulfillPaidOrder(orderId: string, deps: FulfillDeps = {}):
   } catch (err) {
     console.error("[FullSignalCheck] fulfill failed:", err instanceof Error ? err.message : "error");
     await updateOrder(orderId, { status: "paid", fulfillmentError: "fulfillment_error" }).catch(() => undefined);
+    await signalAlert("full:" + orderId + ":" + stage,
+      "Beacon Labs Signal Check alert: " + (stage === "scan" ? "scanning or generating the report" : "sending the email") +
+      " failed for paid $49 Full Signal Check order " + orderId + ".");
     return { ok: false, status: 500, duplicate: false, reason: "fulfillment_error" };
   } finally {
     await releaseFulfillmentLock(existing.paymentIntentId);

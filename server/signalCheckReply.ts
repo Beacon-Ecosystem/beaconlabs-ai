@@ -336,6 +336,7 @@ export async function localFirstRead(s: SignalCheckSubmission, facts: SiteFacts)
 // ───────────────────────── the email ─────────────────────────
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const FOOT = "You are receiving this one message because you asked for a Signal Check at beaconlabs.ai/signal-check. Beacon Labs does not add you to a mailing list because of it.";
+const linkify = (p: string) => "<p>" + esc(p).replaceAll("https://beaconlabs.ai/signal-check/full", '<a href="https://beaconlabs.ai/signal-check/full">https://beaconlabs.ai/signal-check/full</a>') + "</p>";
 export function buildEmail(s: SignalCheckSubmission, host: string, read: FirstRead | null, why: string) {
   const first = s.firstName || "there"; const biz = s.businessName || "your business";
   let subject: string; let paras: string[]; let bullets: string[] = []; let look = "";
@@ -353,19 +354,19 @@ export function buildEmail(s: SignalCheckSubmission, host: string, read: FirstRe
     paras = [
       `Hello ${first},`,
       `Thank you for asking for a Signal Check for ${biz}. We have your request.`,
-      host ? `We tried to take a first look at ${host} just now, but ${why}. That is no judgement on your site. The full written Signal Check follows.` : `You didn't include a website, so there was nothing for us to take a first look at yet. The full written Signal Check follows. If you'd like it to cover a particular site, just reply with the address.`,
+      host ? `We tried to take a first look at ${host} just now, but ${why}. That is no judgement on your site. Your short first read is on its way to your inbox. If you want the complete report, get the $49 Full Signal Check, delivered within one business day: https://beaconlabs.ai/signal-check/full` : `You didn't include a website, so there was nothing for us to take a first look at yet. Your short first read is on its way to your inbox. If you'd like it to cover a particular site, just reply with the address. If you want the complete report, get the $49 Full Signal Check, delivered within one business day: https://beaconlabs.ai/signal-check/full`,
     ];
   }
   const closing = read ? [
-    `This first read has not yet looked at how ${biz} appears when people ask AI assistants and search engines about your kind of work, or at your reviews, local listings and social presence. Those are part of the full written Signal Check, which follows.`,
+    `This first read has not yet looked at how ${biz} appears when people ask AI assistants and search engines about your kind of work, or at your reviews, local listings and social presence. Your short first read is on its way to your inbox. If you want the complete report, get the $49 Full Signal Check, delivered within one business day: https://beaconlabs.ai/signal-check/full`,
     `Because this note was prepared automatically, please treat it as a first look and not a verdict. If we've misread something, reply and tell us.`,
   ] : [];
   const tail = [`Nothing is charged and nothing starts unless you choose it.`, `Beacon Labs`];
   const text = [...paras, ...(read ? [bullets.map((b) => `- ${b}`).join("\n"), `Where we'd look first: ${look}`] : []), ...closing, ...tail, "--", FOOT].join("\n\n");
   const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#1c1c1c;max-width:560px">` +
-    paras.map((p) => `<p>${esc(p)}</p>`).join("") +
+    paras.map((p) => linkify(p)).join("") +
     (read ? `<ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><p><strong>Where we'd look first:</strong> ${esc(look)}</p>` : "") +
-    closing.map((p) => `<p>${esc(p)}</p>`).join("") + tail.map((p) => `<p>${esc(p)}</p>`).join("") +
+    closing.map((p) => linkify(p)).join("") + tail.map((p) => `<p>${esc(p)}</p>`).join("") +
     `<hr style="border:none;border-top:1px solid #ddd"><p style="font-size:12px;color:#666">${esc(FOOT)}</p></div>`;
   return { subject, text, html };
 }
