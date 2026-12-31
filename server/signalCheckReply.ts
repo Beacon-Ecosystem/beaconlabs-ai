@@ -358,7 +358,7 @@ export function buildEmail(s: SignalCheckSubmission, host: string, read: FirstRe
     ];
   }
   const closing = read ? [
-    `This first read has not yet looked at how ${biz} appears when people ask AI assistants and search engines about your kind of work, or at your reviews, local listings and social presence. Your short first read is on its way to your inbox. If you want the complete report, get the $49 Full Signal Check, delivered within one business day: https://beaconlabs.ai/signal-check/full`,
+    `This first read has not yet looked at how ${biz} appears when people ask AI assistants and search engines about your kind of work, or at your reviews, local listings and social presence. If you want the complete report, get the $49 Full Signal Check, delivered within one business day: https://beaconlabs.ai/signal-check/full`,
     `Because this note was prepared automatically, please treat it as a first look and not a verdict. If we've misread something, reply and tell us.`,
   ] : [];
   const tail = [`Nothing is charged and nothing starts unless you choose it.`, `Beacon Labs`];
