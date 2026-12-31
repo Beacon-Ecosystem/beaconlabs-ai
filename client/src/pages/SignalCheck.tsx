@@ -239,8 +239,7 @@ export default function SignalCheck() {
           <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
             Send me your website and the one question on your mind. I'll look at how your
             organization shows up today: on your own site, in search, and when someone asks an AI
-            tool who to trust. If I can help, you'll get a short written snapshot within five
-            business days.
+            tool who to trust. If I can help, you'll get a short written snapshot within one business day.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
