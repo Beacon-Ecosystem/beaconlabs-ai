@@ -23,7 +23,7 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
     expect(home).toContain("90-Day Operator Engagement");
     expect(home).toContain("$15,000");
     expect(home).toContain("$6,000 a month");
-    expect(home).toContain("within five business days");
+    expect(home).toContain("within one business day");
     expect(offers).toContain('WORKING_SESSION_PAYMENT_LINK = "/working-session/"');
     expect(offers).toContain('FULL_SIGNAL_CHECK_LABEL = "$49"');
     expect(offers).toContain("The $49 Full Signal Check can be credited toward a $297 Working Session booked within 14 days.");
