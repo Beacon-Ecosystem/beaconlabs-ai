@@ -8,7 +8,7 @@
 //      acknowledgment instead, so nobody is left with nothing.
 //   4. Logs every send (intake/signal-check-replies.jsonl + CRM audit event).
 // Tone rules: servant-hearted and plain; no hype, no urgency or countdowns, no delivery date beyond
-// "the full written Signal Check follows", never implies Beacon holds payments. Nothing is scored or graded.
+// the one-business-day delivery time, never implies Beacon holds payments. Nothing is scored or graded.
 import path from "path";
 import dns from "dns";
 import net from "net";
