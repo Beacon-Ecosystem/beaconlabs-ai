@@ -3,7 +3,9 @@ import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import { processSignalCheck, signalCheckIpHash, signalCheckRateLimited } from "./signalCheckReply";
-import { mountFullSignalRoutes, mountFullSignalWebhook } from "./fullSignalCheck/routes";
+import { mountFullSignalRoutes } from "./fullSignalCheck/routes";
+import { handleFullSignalWebhook } from "./fullSignalCheck/stripeFlow";
+import { mountLabsAwareWebhook, mountLabsOfferRoutes } from "./labsOffers";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -256,9 +258,11 @@ async function startServer() {
   const server = createServer(app);
 
   // Stripe signs the raw body. This route has to be mounted before express.json().
-  mountFullSignalWebhook(app);
+  // BO-101: same signed endpoint also fulfils the Get Found Fix-It, Growth Blueprint and retainer payments.
+  mountLabsAwareWebhook(app, (raw, sig) => handleFullSignalWebhook(raw, sig));
   app.use(express.json());
   mountFullSignalRoutes(app);
+  mountLabsOfferRoutes(app);
 
   // ─────────────────────────────────────────────────────────────
   // Audit / Signal Check form submission endpoint
@@ -447,8 +451,6 @@ async function startServer() {
     "/services": "/",
     "/ecommerce": "/signal-check",
     "/coaches": "/signal-check",
-    "/growth-blueprint": "/signal-check",
-    "/blueprint-thank-you": "/signal-check",
     "/audit": "/signal-check",
   };
   app.get(Object.keys(retiredRedirects), (req, res) => {

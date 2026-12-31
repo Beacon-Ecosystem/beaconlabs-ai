@@ -34,12 +34,6 @@ function Router() {
       <Route path={"/coaches"}>
         <Redirect to="/signal-check" replace />
       </Route>
-      <Route path={"/growth-blueprint"}>
-        <Redirect to="/signal-check" replace />
-      </Route>
-      <Route path={"/blueprint-thank-you"}>
-        <Redirect to="/signal-check" replace />
-      </Route>
       <Route path={"/audit"}>
         <Redirect to="/signal-check" replace />
       </Route>
