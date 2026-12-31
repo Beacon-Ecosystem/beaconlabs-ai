@@ -245,7 +245,7 @@ export async function readSite(website: string): Promise<{ facts: SiteFacts | nu
     page_language: html.match(/<html[^>]+lang\s*=\s*["']([^"']+)["']/i)?.[1] || null,
     main_headings: heads("h1", 4), section_headings: heads("h2", 8),
     structured_data_types: ld, social_links_found: social,
-    phone_or_email_link_present: /href\s*=\s*["'](tel|mailto):/i.test(html),
+    phone_or_email_link_present: /href\s*=\s*["'](tel|mailto):/i.test(html) || /<a\b[^>]*href\s*=\s*["'][^"']*\/cdn-cgi\/l\/email-protection#[0-9a-f]+/i.test(html),
     images: imgs.length, images_missing_alt_text: imgs.filter((t) => !/\balt\s*=\s*["'][^"']+["']/i.test(t)).length,
     visible_word_count: text ? text.split(" ").length : 0,
     page_is_mostly_empty_without_javascript: seemsEmptyShell,
