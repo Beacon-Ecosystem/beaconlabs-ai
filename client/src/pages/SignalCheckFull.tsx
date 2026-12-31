@@ -15,7 +15,7 @@ export default function SignalCheckFull() {
           <p className="text-sm font-medium uppercase tracking-widest text-[#00d4ff]">Automated PDF report</p>
           <h1 className="mt-3 text-4xl md:text-5xl font-bold leading-tight">Full Signal Check. {FULL_SIGNAL_CHECK_LABEL}.</h1>
           <p className="mt-4 text-lg text-gray-400">
-            A multi-page read of the public site, prepared automatically and emailed to you with a private PDF link.
+            A multi-page read of the public site, prepared automatically and emailed to you within one business day with a private PDF link.
             The free first read is still there if you want a person to look before you pay.
           </p>
           <p className="mt-4 text-gray-300">{FULL_SIGNAL_CHECK_CREDIT_NOTE}</p>

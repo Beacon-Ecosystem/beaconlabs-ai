@@ -10,7 +10,7 @@ import {
 } from "./store";
 
 export type CreateIntentResult =
-  | { status: 200 | 201; body: { clientSecret: string; publishableKey: string; orderId: string; amount: number; currency: string } }
+  | { status: 200 | 201; body: { clientSecret: string; publishableKey: string; orderId: string; amount: number; currency: string; payment_method_types: string[] } }
   | { status: 400 | 429 | 500 | 502 | 503; body: { error: string } };
 
 const hits = new Map<string, number[]>();
@@ -35,7 +35,7 @@ export type PaymentIntentCreator = (args: {
   description: string;
   metadata: Record<string, string>;
   idempotencyKey: string;
-}) => Promise<{ id: string; clientSecret: string | null; amount: number; currency: string }>;
+}) => Promise<{ id: string; clientSecret: string | null; amount: number; currency: string; paymentMethodTypes?: string[] }>;
 
 function meta(value: string) {
   return value.slice(0, 500);
@@ -48,10 +48,11 @@ export async function defaultCreatePaymentIntent(args: Parameters<PaymentIntentC
     currency: args.currency,
     receipt_email: args.receiptEmail,
     description: args.description,
-    automatic_payment_methods: { enabled: true },
+    // The current Stripe API uses allowed_payment_method_types. Cards include Apple Pay and Google Pay.
+    allowed_payment_method_types: ["card"],
     metadata: args.metadata,
   }, { idempotencyKey: args.idempotencyKey });
-  return { id: intent.id, clientSecret: intent.client_secret, amount: intent.amount, currency: intent.currency };
+  return { id: intent.id, clientSecret: intent.client_secret, amount: intent.amount, currency: intent.currency, paymentMethodTypes: intent.payment_method_types };
 }
 
 export async function createFullSignalIntent(body: Record<string, unknown>, ip: string, createPaymentIntent: PaymentIntentCreator = defaultCreatePaymentIntent): Promise<CreateIntentResult> {
@@ -80,7 +81,25 @@ export async function createFullSignalIntent(body: Record<string, unknown>, ip: 
   if (ATTEMPT.test(attemptId)) {
     const existing = await readOrderByAttempt(attemptId);
     if (existing && existing.email === email && existing.clientSecret && existing.amount === FULL_SIGNAL_CHECK_CENTS) {
-      return { status: 200, body: { clientSecret: existing.clientSecret, publishableKey: pk, orderId: existing.orderId, amount: existing.amount, currency: existing.currency } };
+      let methods = existing.paymentMethodTypes || ["card"];
+      let reusable = Boolean(existing.paymentMethodTypes && existing.paymentMethodTypes.length === 1 && existing.paymentMethodTypes[0] === "card");
+      if (createPaymentIntent === defaultCreatePaymentIntent && !reusable) {
+        // Older orders may still allow Klarna, Affirm, or Cash App Pay. Do not hand those out again.
+        try {
+          const intent = await stripeClient().paymentIntents.retrieve(existing.paymentIntentId);
+          methods = intent.payment_method_types;
+          reusable = methods.length === 1 && methods[0] === "card";
+          if (!reusable && ["processing", "succeeded", "requires_capture"].includes(intent.status)) {
+            return { status: 400, body: { error: "This payment is already being processed. Please check your email or contact Beacon Labs." } };
+          }
+        } catch (err) {
+          console.error("[FullSignalCheck] PaymentIntent retrieve failed:", err instanceof Error ? err.message : "error");
+          return { status: 502, body: { error: "The payment could not be started. Nothing was charged." } };
+        }
+      }
+      if (reusable) {
+        return { status: 200, body: { clientSecret: existing.clientSecret, publishableKey: pk, orderId: existing.orderId, amount: existing.amount, currency: existing.currency, payment_method_types: methods } };
+      }
     }
   }
   const orderId = newOrderId();
@@ -110,17 +129,22 @@ export async function createFullSignalIntent(body: Record<string, unknown>, ip: 
     console.error("[FullSignalCheck] PaymentIntent did not match the locked price.");
     return { status: 502, body: { error: "The payment could not be started. Nothing was charged." } };
   }
+  const methods = created.paymentMethodTypes ?? [];
+  if (methods.length !== 1 || methods[0] !== "card") {
+    console.error("[FullSignalCheck] PaymentIntent did not match the allowed payment methods.");
+    return { status: 502, body: { error: "The payment could not be started. Nothing was charged." } };
+  }
   const now = new Date().toISOString();
   const order: FullOrder = {
     orderId, attemptId: ATTEMPT.test(attemptId) ? attemptId : "", token, status: "pending", offer: FULL_SIGNAL_OFFER,
     amount: FULL_SIGNAL_CHECK_CENTS, currency: FULL_SIGNAL_CHECK_CURRENCY,
     name, email, businessName, website, industry, question,
-    paymentIntentId: created.id, clientSecret: created.clientSecret, createdAt: now, updatedAt: now,
+    paymentIntentId: created.id, clientSecret: created.clientSecret, paymentMethodTypes: methods, createdAt: now, updatedAt: now,
   };
   await saveOrder(order);
   return {
     status: 201,
-    body: { clientSecret: created.clientSecret, publishableKey: pk, orderId, amount: FULL_SIGNAL_CHECK_CENTS, currency: FULL_SIGNAL_CHECK_CURRENCY },
+    body: { clientSecret: created.clientSecret, publishableKey: pk, orderId, amount: FULL_SIGNAL_CHECK_CENTS, currency: FULL_SIGNAL_CHECK_CURRENCY, payment_method_types: methods },
   };
 }
 

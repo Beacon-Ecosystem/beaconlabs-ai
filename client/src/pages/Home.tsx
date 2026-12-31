@@ -68,7 +68,7 @@ export default function Home() {
         "Trust, authority, and conversion checks",
         "A prioritized 30/60/90-day action plan",
       ],
-      how: "You pay on this site through Stripe, and the report is emailed to you with a private PDF link. The report is prepared automatically.",
+      how: "You pay on this site through Stripe, and the report is emailed to you within one business day with a private PDF link. The report is prepared automatically.",
       action: "Get the $49 Full Signal Check",
       href: FULL_SIGNAL_CHECK_HREF,
     },
@@ -238,7 +238,7 @@ export default function Home() {
                 <p className="max-w-sm text-[0.98rem] leading-7 text-[oklch(0.38_0.03_240)]">Each one is delivered in writing. Start with whichever fits. If you're not sure, start with the free Signal Check preview, then the $49 Full Signal Check.</p>
               </div>
               <h2 className="max-w-4xl font-serif text-[clamp(2.8rem,5vw,5.25rem)] leading-[0.94] tracking-[-0.045em] text-[oklch(0.16_0.03_240)]">
-                Fewer doors. <span className="text-[oklch(0.40_0.08_185)]">Clear next steps.</span>
+                Start small. <span className="text-[oklch(0.40_0.08_185)]">Go as far as you need.</span>
               </h2>
             </div>
             <div className="mt-14 grid gap-px bg-[oklch(0.35_0.07_185/0.2)] md:grid-cols-2 lg:grid-cols-4">

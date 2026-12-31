@@ -46,7 +46,8 @@ describe("Beacon Labs three-door site (Nov 2026 cleanup)", () => {
     const flow = src("server/fullSignalCheck/stripeFlow.ts");
     const price = src("server/fullSignalCheck/config.ts");
     expect(flow).toContain("paymentIntents.create");
-    expect(flow).not.toContain("payment_method_types");
+    expect(flow).not.toContain("automatic_payment_methods");
+    expect(flow).toContain('allowed_payment_method_types: ["card"]');
     expect(price).toContain("FULL_SIGNAL_CHECK_CENTS = 4900");
     expect(flow).toContain('offer: FULL_SIGNAL_OFFER');
     expect(src("ops/nginx/beaconlabs-ai.conf")).toMatch(/location = \/api\/generate-report-page \{\s*return 410;/);

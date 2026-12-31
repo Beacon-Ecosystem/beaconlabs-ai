@@ -20,6 +20,7 @@ export type FullOrder = {
   industry: string;
   question: string;
   paymentIntentId: string;
+  paymentMethodTypes?: string[];
   clientSecret: string;
   createdAt: string;
   updatedAt: string;

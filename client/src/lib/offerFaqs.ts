@@ -4,7 +4,7 @@ export const SIGNAL_CHECK_PLAIN =
   "The free Signal Check is a written first look at how your organization shows up on your own site, in search, and when someone asks an AI tool who to trust. You send your website and the one question on your mind. If I can help, you get a short written snapshot within five business days. It is free, with no credit card. It is for founders, small teams, and nonprofits. Nothing is charged. I, Bob Burr, run it myself from Beacon Labs.";
 
 export const FULL_SIGNAL_CHECK_PLAIN =
-  "The Full Signal Check is an automated multi-page PDF audit of your public website: visibility, trust signals, crawler access, and AI readiness. It is $49 one time, paid on this site through Stripe. It is for organizations that want the written report now. After payment, the report is emailed with a private PDF link. The $49 is credited toward a $297 Working Session booked within 14 days. Bob Burr runs Beacon Labs; the report itself is prepared automatically.";
+  "The Full Signal Check is an automated multi-page PDF audit of your public website: visibility, trust signals, crawler access, and AI readiness. It is $49 one time, paid on this site through Stripe. It is for organizations that want the written PDF report. After payment, the report is emailed within one business day with a private PDF link. The $49 is credited toward a $297 Working Session booked within 14 days. Bob Burr runs Beacon Labs; the report itself is prepared automatically.";
 
 export const WORKING_SESSION_PLAIN =
   "The Signal Check Working Session is a written review and a plan you can act on. It is $297 one time. It is for founders, small teams, and nonprofits that want the full picture. I confirm within one business day whether I can help. If I can't, you get a full refund. Delivery is within seven business days. I, Bob Burr, run it. All in writing, no calls.";
@@ -42,7 +42,7 @@ export const fullSignalCheckFaqs: OfferFaqItem[] = [
   {
     question: "What is the Full Signal Check?",
     answer:
-      "An automated multi-page PDF audit of your public website, covering visibility, trust signals, crawler access, and AI readiness. It is emailed to you with a private PDF link.",
+      "An automated multi-page PDF audit of your public website, covering visibility, trust signals, crawler access, and AI readiness. It is emailed to you within one business day with a private PDF link.",
   },
   {
     question: "What does it cost?",
@@ -51,11 +51,11 @@ export const fullSignalCheckFaqs: OfferFaqItem[] = [
   {
     question: "Who is it for?",
     answer:
-      "Organizations that want the written PDF now. If you want a person to look before you pay, start with the free Signal Check.",
+      "Organizations that want the written PDF report. If you want a person to look before you pay, start with the free Signal Check.",
   },
   {
     question: "When do I get the report?",
-    answer: "After payment, the report is emailed with a private PDF link.",
+    answer: "After payment, the report is emailed within one business day with a private PDF link.",
   },
   {
     question: "Is there a refund?",
