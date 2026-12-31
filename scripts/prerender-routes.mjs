@@ -109,6 +109,21 @@ const routes = [
   },
 ];
 
+const companyPages = JSON.parse(fs.readFileSync(path.resolve('shared/companyPages.json'), 'utf8'));
+for (const [kind, page] of Object.entries(companyPages)) {
+  routes.push({
+    outFile: kind + '/index.html',
+    canonical: ORIGIN + '/' + kind,
+    title: page.title,
+    description: page.description,
+    body: nav + '<main><h1>' + esc(page.title) + '</h1><p>' + esc(page.intro) + '</p>' +
+      '<address>Beacon Labs, a Beacon Momentum LLC company<br>Cheshire, MA<br><a href="mailto:admin@beaconmomentum.com">admin@beaconmomentum.com</a></address>' +
+      page.sections.map((s) => '<h2>' + esc(s.heading) + '</h2><p>' + esc(s.text) + '</p>').join('') +
+      '<nav><a href="' + (kind === 'about' ? '/contact' : '/about') + '">' + (kind === 'about' ? 'Contact' : 'About') +
+      '</a> · <a href="/founder-brief">Founder briefing</a> · <a href="/signal-check">Free Signal Check preview</a> · <a href="/signal-check/full">Full Signal Check</a> · <a href="/privacy">Privacy notice</a></nav></main>',
+  });
+}
+
 for (const r of routes) {
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(r.title) + '</title>');
