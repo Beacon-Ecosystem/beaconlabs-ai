@@ -342,7 +342,7 @@ export default function SignalCheck() {
                 <li>AI and search readability, including structured data</li>
                 <li>Trust, authority, and conversion checks</li>
                 <li>A prioritized 30/60/90-day action plan</li>
-                <li>Emailed to you with a private report link and a PDF</li>
+                <li>Emailed to you within one business day with a private report link and a PDF</li>
               </ul>
               <p className="mt-4 text-sm text-gray-300">{FULL_SIGNAL_CHECK_CREDIT_NOTE}</p>
               <a href="#full-signal-check" className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors">

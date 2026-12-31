@@ -232,7 +232,7 @@ describe("Stripe PaymentIntent, webhook, and email", () => {
     const app = testApp({
       createPaymentIntent: async (args) => {
         created.push({ amount: args.amount, metadata: args.metadata, idempotencyKey: args.idempotencyKey });
-        return { id: "pi_test_price_lock", clientSecret: "pi_test_price_lock_secret_abc", amount: args.amount, currency: args.currency };
+        return { id: "pi_test_price_lock", clientSecret: "pi_test_price_lock_secret_abc", amount: args.amount, currency: args.currency, paymentMethodTypes: ["card"] };
       },
     });
     await listen(app, async (base) => {
@@ -261,7 +261,7 @@ describe("Stripe PaymentIntent, webhook, and email", () => {
     let lastMail: { to?: string; bcc?: string[]; replyTo?: string; text?: string } = {};
     const deps = {
       createPaymentIntent: async (args: { amount: number; currency: "usd"; metadata: Record<string, string> }) => ({
-        id: "pi_test_full_once", clientSecret: "pi_test_full_once_secret_xyz", amount: args.amount, currency: args.currency,
+        id: "pi_test_full_once", clientSecret: "pi_test_full_once_secret_xyz", amount: args.amount, currency: args.currency, paymentMethodTypes: ["card"],
       }),
       fetchPage: fixtureFetch,
       synthesize: async (report: Awaited<ReturnType<typeof applySynthesis>>) => report,
@@ -342,7 +342,7 @@ describe("Stripe PaymentIntent, webhook, and email", () => {
     let sends = 0;
     const deps = {
       createPaymentIntent: async (args: { amount: number; currency: "usd" }) => ({
-        id: "pi_test_parallel", clientSecret: "pi_test_parallel_secret_xyz", amount: args.amount, currency: args.currency,
+        id: "pi_test_parallel", clientSecret: "pi_test_parallel_secret_xyz", amount: args.amount, currency: args.currency, paymentMethodTypes: ["card"],
       }),
       fetchPage: fixtureFetch,
       synthesize: async (report: Awaited<ReturnType<typeof applySynthesis>>) => ({ ...report, synthesisMode: "deterministic_fallback" as const, ollamaRetryable: true }),

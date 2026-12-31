@@ -25,7 +25,7 @@ const included = [
   "AI and search readability, including structured data, robots.txt, and crawler access",
   "Trust, authority, and conversion checks, with the evidence next to each finding",
   "A prioritized 30/60/90-day action plan",
-  "Delivered by email, with a private report link and a PDF",
+  "Delivered by email within one business day, with a private report link and a PDF",
 ];
 
 const fieldClass =
@@ -108,8 +108,8 @@ export function ReportDeliveryStatus({ paymentIntent, clientSecret }: { paymentI
   return (
     <p className="mt-6 text-gray-400">
       {phase === "delayed"
-        ? "Your payment is in. The report is still being prepared, and it will arrive by email. If it is not there in a few minutes, write to admin@beaconlabs.ai with the email you paid with."
-        : "Your payment is in. We're preparing the report from the public pages on your site and will email it to you, usually within a few minutes."}
+        ? "Your payment is in. The report is still being prepared, and we will email it to you within one business day. If you don't see it within one business day, write to admin@beaconlabs.ai with the email you paid with."
+        : "Your payment is in. We're preparing the report from the public pages on your site and will email it to you within one business day."}
     </p>
   );
 }
@@ -148,13 +148,13 @@ function PayBox({ amount, name, email, onPaid }: { amount: number; name: string;
       return;
     }
     setBusy(false);
-    setError("The payment is still processing. If money left your account, the report will arrive by email.");
+    setError("The payment is still processing. Once it is confirmed, the report will arrive by email within one business day.");
   };
 
   return (
     <form onSubmit={pay} className="space-y-4">
       <div className="rounded-lg border border-white/10 bg-[#141414] p-4">
-        <PaymentElement />
+        <PaymentElement options={{ wallets: { applePay: "auto", googlePay: "auto", link: "never" } }} />
       </div>
       {error && <div role="alert" className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{error}</div>}
       <button
@@ -164,6 +164,7 @@ function PayBox({ amount, name, email, onPaid }: { amount: number; name: string;
       >
         {busy ? "Confirming with Stripe…" : `Pay ${money(amount)}`}
       </button>
+        <p className="text-center text-sm text-gray-300">We take Apple Pay, Google Pay, and all major credit cards. We do not offer financing. We are not a bank.</p>
     </form>
   );
 }
@@ -287,6 +288,7 @@ export default function FullSignalCheckCheckout() {
           <button type="submit" disabled={busy} className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-[#00d4ff] text-black font-bold rounded-lg hover:bg-[#00b8d9] transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-lg">
             {busy ? "Opening the secure payment form…" : "Continue to secure payment"}
           </button>
+          <p className="text-center text-sm text-gray-300">We take Apple Pay, Google Pay, and all major credit cards. We do not offer financing. We are not a bank.</p>
           <p className="text-center text-xs text-gray-500 flex items-center justify-center gap-2">
             <Lock className="w-3.5 h-3.5" /> The price is {money(FULL_SIGNAL_CHECK_CENTS)}, set on our server. Card details go to Stripe. Beacon Labs does not store them.
           </p>
@@ -294,7 +296,7 @@ export default function FullSignalCheckCheckout() {
       )}
       {clientSecret && publishableKey && (
         <div className="space-y-4">
-          <p className="text-sm text-gray-400">Paying as {name} · {email}. The report goes to that inbox.</p>
+          <p className="text-sm text-gray-400">Paying as {name} · {email}. The report goes to that inbox within one business day.</p>
           <Elements stripe={stripeFor(publishableKey)} options={{ clientSecret, appearance: { theme: "night", variables: { colorPrimary: "#00d4ff", borderRadius: "8px" } } }}>
             <PayBox amount={amount} name={name} email={email} onPaid={setPaidId} />
           </Elements>

@@ -26,7 +26,7 @@ export default function SignalCheckFullConfirmation() {
             <ReportDeliveryStatus paymentIntent={paymentIntent} clientSecret={clientSecret} />
           ) : (
             <p className="mt-4 text-gray-400">
-              If you just paid, the receipt from Stripe is in your email and the report follows in a separate message.
+              If you just paid, the receipt from Stripe is in your email and the report follows in a separate message within one business day.
               If you don't see it, write to admin@beaconlabs.ai and include the email you paid with.
             </p>
           )}
