@@ -164,7 +164,7 @@ export default function Home() {
       label: "Ongoing help",
       title: "90-Day Operator Engagement",
       price: "$15,000",
-      priceNote: "Per 90 days, or $6,000 a month. Takes two engagements at a time.",
+      priceNote: "Pay in full: $15,000. Monthly billing: $6,000 a month for 3 months ($18,000). Paying in full saves $3,000. Takes two engagements at a time.",
       copy: "For founders, small teams and nonprofits that need an operator without making a hire.",
       gets: [
         "A written review and a 90-day plan in week one",
