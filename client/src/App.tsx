@@ -43,6 +43,8 @@ function Router() {
       <Route path={"/founder-brief"} component={FounderBrief} />
       <Route path={"/patchpilot"} component={PatchPilotResource} />
       <Route path={"/privacy"} component={Privacy} />
+      <Route path={"/terms"} component={Terms} />
+      <Route path={"/refund"} component={Refund} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

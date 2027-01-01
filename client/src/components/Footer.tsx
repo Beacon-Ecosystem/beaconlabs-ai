@@ -17,7 +17,9 @@ const footerLinks = [
   { label: "Work with me", href: "/#work" },
   { label: "Founder briefing", href: "/founder-brief" },
   { label: "PatchPilot resource", href: "/patchpilot" },
-  { label: "Privacy notice", href: "/privacy" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of use", href: "/terms" },
+  { label: "Refund policy", href: "/refund" },
   { label: "Free Webinar · Jan 14", href: "https://beaconmomentum.com/home-lab-webinar" },
   { label: "Home-Lab Pack", href: "https://beaconmomentum.com/home-lab-pack" },
 ];
