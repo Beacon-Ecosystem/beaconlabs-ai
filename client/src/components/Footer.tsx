@@ -34,6 +34,14 @@ const sisterSites = [
   { label: "Digital Grandpa", href: "https://digitalgrandpa.org" },
 ];
 
+const socialProfiles = [
+  { label: "YouTube", href: "https://www.youtube.com/@BeaconMomentum" },
+  { label: "X", href: "https://x.com/BeaconMomentum" },
+  { label: "LinkedIn — Beacon Labs", href: "https://www.linkedin.com/company/beacon-ai-lab" },
+  { label: "LinkedIn — Beacon Momentum", href: "https://www.linkedin.com/company/beacon-momentum" },
+  { label: "Bob Burr on LinkedIn", href: "https://www.linkedin.com/in/bobburr" },
+];
+
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[oklch(0.12_0.03_240)] py-16 text-[oklch(0.60_0.02_240)]">
@@ -155,6 +163,26 @@ export default function Footer() {
         <p className="mb-8 max-w-3xl text-sm leading-6 text-[oklch(0.62_0.02_240)]">
           {BUSINESS_LINE}
         </p>
+
+        <nav aria-label="Social profiles" className="mb-8">
+          <h4 className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[oklch(0.75_0.14_85)] mb-4">
+            Follow us
+          </h4>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {socialProfiles.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-[32px] items-center text-sm underline underline-offset-4 text-[oklch(0.75_0.02_240)] hover:text-[oklch(0.90_0.005_80)] transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Bottom bar */}
         <div className="border-t border-[oklch(0.45_0.09_185/0.1)] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
