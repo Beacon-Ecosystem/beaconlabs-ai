@@ -1,77 +1,16 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 
-/**
- * Beacon Labs Privacy Notice — Signal Check intake controls.
- * This operational notice is intentionally limited to the information the
- * public Beacon Labs forms currently collect and the systems they use.
- */
+/** Beacon Labs Privacy Policy. */
 export default function Privacy() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
       <Navbar />
       <main className="px-6 py-28">
         <article className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-7 sm:p-10">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[#00d4ff]">Beacon Labs</p>
-          <h1 className="mb-4 text-4xl font-bold">Privacy Notice</h1>
-          <p className="mb-10 text-sm text-gray-400">Effective July 25, 2026</p>
-
-          <div className="space-y-8 text-gray-300 leading-relaxed">
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">What this notice covers</h2>
-              <p>
-                This notice explains how Beacon Labs, a Beacon Momentum, LLC company, handles
-                information submitted through the Signal Check request form and related Beacon Labs
-                contact forms.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">Information we collect</h2>
-              <p>
-                The Signal Check form may collect your name, email address, business name, website,
-                industry, and the information you choose to provide about your business. Please do
-                not submit sensitive personal information through this form.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">How we use it</h2>
-              <p>
-                We use submitted information to record, review, and respond to your Signal Check
-                request; manage the related customer relationship record; and protect the integrity
-                and security of our services. We do not use a Signal Check submission to sell your
-                personal information to third parties.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">Service providers and retention</h2>
-              <p>
-                We may use hosted website, CRM, and communications providers to process the request
-                on our behalf. We retain submission information only as long as reasonably needed to
-                respond, maintain business records, resolve issues, and meet applicable obligations.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">Your choices</h2>
-              <p>
-                You may ask us to update or delete information associated with your request, subject
-                to applicable recordkeeping needs. To make a request or ask a privacy question, use
-                the contact information provided on Beacon Labs’ website and identify the email
-                address used for your submission.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="mb-2 text-xl font-semibold text-white">Changes to this notice</h2>
-              <p>
-                We may update this notice when our forms, processing practices, or legal obligations
-                change. The effective date above identifies the current version.
-              </p>
-            </section>
-          </div>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[#00d4ff]">Beacon Labs · Legal</p>
+          <h1 className="mb-4 text-4xl font-bold">{"Privacy Policy"}</h1>
+          <div className="text-gray-300 leading-relaxed" dangerouslySetInnerHTML={{ __html: "<p class=\"my-3\"><strong>Last updated:</strong> December 31, 2026</p><p class=\"my-3\"><strong>Effective:</strong> December 31, 2026</p><p class=\"my-3\">Beacon Labs is a service of <strong>Beacon Momentum LLC</strong> (\"Beacon Labs,\" \"Beacon Momentum,\" \"we,\" \"us,\" or \"our\"). This Privacy Policy explains what information we collect on beaconlabs.ai, why we collect it, how we process it, and your rights regarding that information.</p><p class=\"my-3\">Although Beacon Momentum LLC is a United States company that does not actively market to persons outside the United States, our website is accessible globally and we extend GDPR-equivalent rights to all users regardless of location.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">1. Who We Are</h2><p class=\"my-3\">Beacon Momentum LLC is the data controller for personal information collected through beaconlabs.ai.</p><ul class=\"my-3 list-disc space-y-2 pl-5\"><li><strong>Legal entity:</strong> Beacon Momentum LLC, a registered Wyoming limited liability company</li><li><strong>Registered office:</strong> 1309 Coffeen Avenue, Suite 19387, Sheridan, Wyoming 82801, United States</li><li><strong>Mailing address:</strong> PO Box 244, Cheshire, Massachusetts 01225, United States</li><li><strong>Contact:</strong> admin@beaconmomentum.com · (888) 437-7657</li></ul><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">2. Information We Collect</h2><h3 class=\"mt-5 mb-2 text-lg font-semibold text-white\">Information You Provide Directly</h3><p class=\"my-3\">We collect information you voluntarily submit when you use beaconlabs.ai, including:</p><ul class=\"my-3 list-disc space-y-2 pl-5\"><li><strong>Free Signal Check Preview:</strong> Your name, email address, business name, website URL, industry, the question or context you choose to share, your consent, and any campaign keyword submitted with the form. We also record a hashed version of your IP address, your browser's user agent, and the page from which you submitted the request.</li><li><strong>Private AI Setup Scoping:</strong> Your name, email address, business name, website, number of staff, information about your equipment, and the workflows you want to set up.</li><li><strong>Paid Offers &amp; Checkouts</strong> (Full Signal Check, Signal Check Working Session, Growth Blueprint, Get Found Fix-It, Written Operator Retainer, and 90-Day Operator Engagement): Your name, email address, business name, website URL, questions and project notes, and order and payment records. Stripe handles your card and wallet details.</li><li><strong>Contact forms and direct correspondence:</strong> Information you submit through a project inquiry, such as your name, email address, phone number, company, and message, and any information you send us by email.</li><li><strong>The Keeper's Log:</strong> Your name, email address, and consent if you choose to subscribe, together with a hashed IP address and your browser's user agent.</li></ul><p class=\"my-3\">Please do not submit sensitive personal information (such as Social Security numbers, medical records, or account passwords) through public forms or by email. Where a Fix-It or implementation requires site or profile access, we agree in writing on how access is granted without sending passwords by email.</p><h3 class=\"mt-5 mb-2 text-lg font-semibold text-white\">Information Collected Automatically</h3><p class=\"my-3\">When you visit beaconlabs.ai, our web server and Cloudflare receive technical information such as your IP address and browser details. We use <strong>Umami</strong>, our self-hosted analytics platform, to measure page visits and actions such as starting a checkout, including the page, offer, and amount. Checkout pages load Stripe's payment script, and your browser communicates with Stripe to process the payment.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">3. How We Use Your Information</h2><p class=\"my-3\">We use the information we collect to:</p><ul class=\"my-3 list-disc space-y-2 pl-5\"><li>Review your public website and deliver your Signal Check preview or paid report;</li><li>Confirm fit, deliver written deliverables, and manage active client engagements;</li><li>Process payments, record orders, and send receipts and reports;</li><li>Respond to questions, cancellation requests, and support inquiries;</li><li>Send The Keeper's Log to people who subscribe;</li><li>Maintain business, accounting, and tax records; and</li><li>Protect the security and reliability of our website and services.</li></ul><p class=\"my-3\">We do <strong>not</strong> sell your personal information to third parties.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">4. Service Providers and Processing Systems</h2><div class=\"overflow-x-auto\"><table><thead><tr><th class=\"border border-white/20 p-2 text-left text-white\">Processor / System</th><th class=\"border border-white/20 p-2 text-left text-white\">Purpose</th><th class=\"border border-white/20 p-2 text-left text-white\">Data Processed</th></tr></thead><tbody><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>Stripe</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Payment processing for cards, Apple Pay, Google Pay, and the monthly retainer subscription. Card and wallet numbers go directly to Stripe; Beacon Labs never sees or stores them.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Name, email, payment details, and order details such as business name, website, and notes</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>SendGrid (Twilio)</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Transactional email: reports, receipts, order notices, and notifications to Beacon Labs of new requests. A copy of each paid Full Signal Check report email also goes to a Beacon Labs administrator.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Name, email address, and the content of the request, order, or report</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>Umami Analytics (self-hosted)</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Website traffic analytics and checkout or scoping events, stored in Beacon's self-hosted database.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Page visits, referring pages, device and browser information, approximate location, and recorded events</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>Cloudflare</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">DNS, website security, and delivery of web traffic to beaconlabs.ai.</td><td class=\"border border-white/20 p-2 align-top text-sm\">IP address and technical request data</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>Local Ollama Processing (Beacon self-hosted hardware)</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Writing the short first read for a free Signal Check and the narrative summary of a paid Full Signal Check, on Beacon Momentum LLC's Mac in Cheshire, Massachusetts. PDF reports are generated by Beacon's self-hosted PDF service.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Business name, website, public website text, and audit findings</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>Slack</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Internal alerts when a Signal Check fails, is delayed, or cannot be saved to the CRM.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Request or order identifier, status, and failure reason</td></tr><tr><td class=\"border border-white/20 p-2 align-top text-sm\"><strong>DigitalOcean</strong></td><td class=\"border border-white/20 p-2 align-top text-sm\">Hosting for beaconlabs.ai, the Working Session checkout service, intake logs, order records, reports, Beacon's CRM database, and analytics.</td><td class=\"border border-white/20 p-2 align-top text-sm\">Form submissions, CRM records, order records, reports, analytics, and server logs</td></tr></tbody></table></div><p class=\"my-3\">Signal Check does not send your information to a third-party cloud AI service. If the local model is unavailable or its output is rejected, the paid Full Signal Check is still sent using findings generated by fixed rules, and the free preview sends a plain acknowledgment instead.</p><p class=\"my-3\"><strong>Where we store data.</strong> Free Signal Check requests are saved as files on Beacon's DigitalOcean server, in an intake log, and in Beacon's self-hosted CRM database on the same server. Scoping requests and other inquiries are saved in the intake log. Full Signal Check orders and reports, Working Session orders, and orders for Get Found Fix-It, Growth Blueprint, and the Written Operator Retainer are saved as files on that server; successful Working Session purchases are also recorded in the CRM database. Databases for the CRM and analytics are backed up nightly, and a copy of those backups is transferred to Beacon's Mac.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">5. Lawful Basis for Processing (EEA, UK, and Switzerland)</h2><p class=\"my-3\">Where GDPR or equivalent laws apply, we process personal data under:</p><ul class=\"my-3 list-disc space-y-2 pl-5\"><li><strong>Contract performance (Art. 6(1)(b)):</strong> Fulfilling paid reports, sessions, Fix-It work, retainers, and scoped engagements, and processing payments.</li><li><strong>Legitimate interests (Art. 6(1)(f)):</strong> Responding to free Signal Check requests and direct inquiries, running website analytics, and securing our systems.</li><li><strong>Legal obligation (Art. 6(1)(c)):</strong> Retaining accounting and tax records required by law.</li><li><strong>Consent (Art. 6(1)(a)):</strong> Where you explicitly opt in to optional communications.</li></ul><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">6. Data Retention</h2><p class=\"my-3\">We keep personal information for as long as needed to provide our services, meet legal and tax obligations, and resolve disputes. We aim to review free requests and inquiries about 12 months after the last contact, client records about 2 years after an engagement ends, payment and tax records after 7 years, and analytics data after about 25 months. Most records are not currently deleted automatically and may be kept longer, including in backups. You can ask us to delete your information at any time by emailing admin@beaconmomentum.com, and we will respond as required by law.</p><p class=\"my-3\">Temporary files used to create screenshots and print-ready PDFs are removed after use. Web server logs are rotated daily, and seven rotated logs are kept.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">7. Your Rights and Choices</h2><p class=\"my-3\">Regardless of where you live, you may request to:</p><ul class=\"my-3 list-disc space-y-2 pl-5\"><li>Access the personal information we hold about you;</li><li>Correct inaccurate information;</li><li>Delete information associated with your submission or account, subject to legal and accounting recordkeeping requirements; or</li><li>Opt out of non-transactional emails at any time.</li></ul><p class=\"my-3\">To make a request, email admin@beaconmomentum.com from the email address used for your submission or order.</p><p class=\"my-3\">Under the Written Operator Retainer, the client keeps ownership of its accounts and data.</p><h2 class=\"mt-8 mb-2 text-xl font-semibold text-white\">8. Changes to This Policy</h2><p class=\"my-3\">We may update this Privacy Policy when our offers, processing systems, or legal obligations change. The \"Last updated\" date at the top reflects the current version.</p>" }} />
         </article>
       </main>
       <Footer />

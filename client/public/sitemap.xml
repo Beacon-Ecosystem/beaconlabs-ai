@@ -12,5 +12,7 @@
   <url><loc>https://beaconlabs.ai/patchpilot</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://beaconlabs.ai/about</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://beaconlabs.ai/contact</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://beaconlabs.ai/privacy</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://beaconlabs.ai/privacy</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://beaconlabs.ai/terms</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://beaconlabs.ai/refund</loc><lastmod>2026-12-31</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -15,6 +15,8 @@ const SignalCheckFullConfirmation = lazy(() => import("./pages/SignalCheckFullCo
 const Privacy = lazy(() => import("./pages/Privacy"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Refund = lazy(() => import("./pages/Refund"));
 const FounderBrief = lazy(() => import("./pages/FounderBrief"));
 const PatchPilotResource = lazy(() => import("./pages/PatchPilotResource"));
 
@@ -47,6 +49,8 @@ function Router() {
       <Route path={"/about"} component={About} />
       <Route path={"/contact"} component={Contact} />
       <Route path={"/privacy"} component={Privacy} />
+      <Route path={"/terms"} component={Terms} />
+      <Route path={"/refund"} component={Refund} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
