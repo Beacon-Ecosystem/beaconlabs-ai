@@ -164,7 +164,7 @@ export default function Home() {
       label: "Ongoing help",
       title: "90-Day Operator Engagement",
       price: "$15,000",
-      priceNote: "Per 90 days, or $6,000 a month. Founding terms for a January start.",
+      priceNote: "Per 90 days, or $6,000 a month. Takes two engagements at a time.",
       copy: "For founders, small teams and nonprofits that need an operator without making a hire.",
       gets: [
         "A written review and a 90-day plan in week one",
@@ -172,7 +172,7 @@ export default function Home() {
         "A written status brief every week, and written answers within one business day",
         "A handoff document at the end, so nothing depends on me",
       ],
-      how: "It starts with a short written inquiry. I reply with a written proposal. I take two engagements at a time, and January has two openings. Larger builds by written proposal.",
+      how: "It starts with a short written inquiry. I reply with a written proposal. Takes two engagements at a time. Larger builds by written proposal.",
       action: "Ask about an engagement",
       href: mailto("90-Day Operator Engagement inquiry"),
       external: true,

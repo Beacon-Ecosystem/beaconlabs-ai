@@ -35,7 +35,7 @@
           amount = j.amount;
           stripe = window.Stripe(j.publishableKey);
           elements = stripe.elements({ clientSecret: j.clientSecret, appearance: { theme: "stripe", variables: { fontSizeBase: "17px", borderRadius: "6px" } } });
-          var pe = elements.create("payment", { layout: "tabs", fields: { billingDetails: { name: "never", email: "never" } }, wallets: { link: "never" } });
+          var pe = elements.create("payment", { layout: "tabs", fields: { billingDetails: { name: "never", email: "never" } }, wallets: { applePay: "auto", googlePay: "auto", link: "never" } });
           pe.mount($(form, "[data-payment-element]"));
           var inputs = contact.querySelectorAll("input,textarea"); for (var k = 0; k < inputs.length; k++) inputs[k].readOnly = true;
           payBox.hidden = false; btn.textContent = "Pay " + money(amount); say("");

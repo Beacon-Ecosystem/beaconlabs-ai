@@ -124,7 +124,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer 
       <label for="ws-site">Business website</label><input id="ws-site" data-field="website" type="text" inputmode="url" autocomplete="url" required maxlength="300" placeholder="example.com">
       <label for="ws-q">Your one question <span>(what you most want answered)</span></label><textarea id="ws-q" data-field="question" maxlength="480"></textarea>
     </div>
-    <div data-payment hidden><div class="secure">Payments are processed by Stripe. Your card or account details go straight to Stripe; Beacon Labs never sees or stores them. Pay-over-time options such as Klarna or Afterpay, where shown, are offered by those companies to buyers who qualify.</div><div class="pe" data-payment-element></div></div>
+    <div data-payment hidden><div class="secure">Payments are processed by Stripe. Your card or account details go straight to Stripe; Beacon Labs never sees or stores them. We take Apple Pay, Google Pay, and all major credit cards. We do not offer financing. We are not a bank.</div><div class="pe" data-payment-element></div></div>
+    <p class="secure">We take Apple Pay, Google Pay, and all major credit cards. We do not offer financing. We are not a bank.</p>
     <button type="submit" data-submit>Continue to secure payment</button>
     <p role="status" aria-live="polite" class="checkout-status" data-status></p>
   </form>
