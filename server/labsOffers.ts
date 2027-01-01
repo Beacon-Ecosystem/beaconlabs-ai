@@ -150,7 +150,7 @@ export function mountLabsOfferRoutes(app: Express) {
         items: [{ price: price.id }],
         payment_behavior: "default_incomplete",
         payment_settings: { save_default_payment_method: "on_subscription", payment_method_types: ["card"] },
-        metadata: { ...metadata, retainer_terms: "Three-month minimum, then month to month. Accepted on the checkout page." },
+        metadata: { ...metadata, retainer_terms: "Three-month minimum, then month to month. Either side can cancel with 30 days' written notice. The retainer does not auto-renew into another full term. The current month is non-refundable once its billing period starts. Accepted on the checkout page." },
         expand: ["latest_invoice.confirmation_secret"],
       }, { idempotencyKey: `labs-sub-${attempt.toLowerCase()}-${email}` });
       const inv = sub.latest_invoice as Stripe.Invoice | null;
@@ -236,7 +236,7 @@ const NEXT_STEP: Record<string, string[]> = {
   "labs-operator-retainer": [
     "I'll email you within one business day to confirm this month's written scope.",
     "Each month you get a written review of your site, search and AI visibility, a set amount of fixes or updates, written answers within one business day, and a quarterly re-check.",
-    "Three-month minimum, then month to month. Each month is paid in full; this is not financing.",
+    "Three-month minimum, then month to month. Either side can cancel with 30 days' written notice. The retainer does not auto-renew into another full term. The current month is non-refundable once its billing period starts. Each month is paid in full; this is not financing.",
   ],
 };
 
