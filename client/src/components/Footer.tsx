@@ -17,6 +17,8 @@ const footerLinks = [
   { label: "Work with me", href: "/#work" },
   { label: "Founder briefing", href: "/founder-brief" },
   { label: "PatchPilot resource", href: "/patchpilot" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
   { label: "Privacy policy", href: "/privacy" },
   { label: "Terms of use", href: "/terms" },
   { label: "Refund policy", href: "/refund" },

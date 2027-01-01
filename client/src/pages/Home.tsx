@@ -155,7 +155,7 @@ export default function Home() {
         "Written answers within one business day",
         "A quarterly re-check",
       ],
-      how: "Each month is paid in full; this is not financing. All in writing, no standing calls.",
+      how: "Each month is paid in full; this is not financing. Either side can cancel with 30 days' written notice. The retainer does not auto-renew into another full term. The current month is non-refundable once its billing period starts. All in writing, no standing calls.",
       action: "Start the retainer",
       href: "/operator-retainer/",
     },

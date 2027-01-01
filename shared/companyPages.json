@@ -1,0 +1,40 @@
+{
+  "about": {
+    "title": "About Beacon Labs",
+    "description": "Beacon Labs is part of Beacon Momentum LLC, founded by Bob Burr and based in Cheshire, MA. We provide written analysis and practical guidance to help businesses choose their next step.",
+    "intro": "Beacon Labs provides written analysis and practical guidance to help organizations understand where they stand and choose a clear next step.",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "text": "Beacon Labs is part of Beacon Momentum LLC, founded by Bob Burr. We are based in Cheshire, Massachusetts."
+      },
+      {
+        "heading": "How we work",
+        "text": "We start with the question you are trying to answer. We look at your business, your website, and the way your work gets done, then put our observations and recommended next steps in plain language. You decide what to do with our recommendations."
+      },
+      {
+        "heading": "Where to begin",
+        "text": "You can request a free Signal Check preview to receive a short first read of your website, or choose the Full Signal Check for a complete written report."
+      },
+      {
+        "heading": "Meet the founder",
+        "text": "Read the founder briefing to learn more about Bob Burr's approach, or contact us to discuss your business."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact Beacon Labs",
+    "description": "Contact Beacon Labs at Beacon Momentum LLC by email at admin@beaconmomentum.com. We are based in Cheshire, MA.",
+    "intro": "Have a question about Beacon Labs, an existing request, or working together? Write to us and tell us what you need.",
+    "sections": [
+      {
+        "heading": "What to include",
+        "text": "Please include your business name, your website if you have one, and a brief description of your question. If you are asking about an existing order, include the email address you used and your order number."
+      },
+      {
+        "heading": "Request a Signal Check",
+        "text": "To receive a short first read of your website, you can use the free Signal Check form. Please do not send sensitive personal or payment information by email."
+      }
+    ]
+  }
+}
