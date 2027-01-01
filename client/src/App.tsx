@@ -13,6 +13,8 @@ const SignalCheck = lazy(() => import("./pages/SignalCheck"));
 const SignalCheckFull = lazy(() => import("./pages/SignalCheckFull"));
 const SignalCheckFullConfirmation = lazy(() => import("./pages/SignalCheckFullConfirmation"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Refund = lazy(() => import("./pages/Refund"));
 const FounderBrief = lazy(() => import("./pages/FounderBrief"));
 const PatchPilotResource = lazy(() => import("./pages/PatchPilotResource"));
 
